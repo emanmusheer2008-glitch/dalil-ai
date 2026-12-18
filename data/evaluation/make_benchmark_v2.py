@@ -4,7 +4,7 @@
 
 How it was written (honest provenance)
 --------------------------------------
-* Written by the project author with AI assistance (Claude) on 1 Oct 2026,
+* Written by the project author with AI assistance on 1 Oct 2026,
   from the lists of official service *titles* of each captured agency,
   BEFORE any V2 retrieval setting was tuned. The V1 benchmark is kept
   unchanged (``benchmark.csv``) as the baseline.
