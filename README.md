@@ -154,6 +154,8 @@ All retrieval numbers come from the same **held-out benchmark** (250 realistic A
 | Correct in Top-3 | 0 / 13 | **13 / 13** |
 | Coverage-gap questions answered confidently | 0 / 4 | **0 / 4** |
 
+Adding the 111 Absher services lowered held-out Top-3 accuracy from 89.2% (799 records) to 86.7% (910 records). The 17-question check also still contained 2 confidently wrong answers, both before and after the change.
+
 Each evaluation is reproducible: `src/evaluation/evaluate_v2.py`, `evaluate_v3.py`, `evaluate_v4.py`, `evaluate_v4_ai.py`, with results in [`data/evaluation/`](data/evaluation/).
 
 ## Evolution V1 → V4.1
