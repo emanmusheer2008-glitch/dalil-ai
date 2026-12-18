@@ -5,7 +5,7 @@ Run ``python data/evaluation/make_benchmark.py`` to regenerate
 
 How the benchmark was written
 -----------------------------
-* Written by the project author with AI assistance (Claude), from the list of
+* Written by the project author with AI assistance, from the list of
   Ministry of Commerce service *titles*, BEFORE running retrieval on it, so the
   questions were not tuned to what the system happens to retrieve.
 * Questions are phrased the way a person would ask, deliberately avoiding
