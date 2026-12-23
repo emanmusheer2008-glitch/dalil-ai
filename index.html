@@ -77,8 +77,8 @@ main{min-width:0}
   linear-gradient(152deg,#07301F 0%,#0C4229 34%,#114A31 62%,#17603E 100%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:radial-gradient(130% 100% at 50% 0%,transparent 42%,rgba(4,26,17,.55) 100%)}
-.hero .pat{position:absolute;inset:-60px;opacity:.16;animation:drift 90s linear infinite}
-.hero .pat2{position:absolute;inset:-120px;opacity:.07;animation:drift2 130s linear infinite;transform:scale(2.1)}
+.hero .pat{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);display:block;opacity:.16;animation:drift 90s linear infinite}
+.hero .pat2{position:absolute;inset:-120px;width:calc(100% + 240px);height:calc(100% + 240px);display:block;opacity:.07;animation:drift2 130s linear infinite;transform:scale(2.1)}
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(-70px,-70px)}}
 @keyframes drift2{from{transform:scale(2.1) translate(0,0)}to{transform:scale(2.1) translate(35px,-35px)}}
 .orb{position:absolute;border-radius:50%;filter:blur(42px);pointer-events:none;mix-blend-mode:screen}
