@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dalil · دليل — Saudi public services, answered from official sources</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.0.8/index.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.0.8/index.min.css">
+<style>
+:root{
+ --g:#1B8354; --g-dark:#166A45; --g-deep:#0F4A30; --g-pale:#F3FCF6; --g-line:#CDE8DA;
+ --ink:#1F2A37; --body:#384250; --mute:#6C727E; --line:#E5E8EB; --bg:#F7FAF8;
+ --amber:#9A6700; --amber-bg:#FFF8E6; --red:#B42318;
+ --sans:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--body);font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+html[dir=rtl] body{line-height:1.85}
+h1,h2,h3,h4{color:var(--ink);margin:0;font-weight:600;line-height:1.3}
+a{color:var(--g-dark)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.hide{display:none !important}
+
+/* header */
+header{background:var(--g-deep);color:#fff;position:sticky;top:0;z-index:40}
+.hrow{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:baseline;gap:9px;font-weight:600;font-size:19px;color:#fff;text-decoration:none;flex:none}
+.brand .ar{font-size:21px;opacity:.95}
+.brand .dot{width:6px;height:6px;border-radius:50%;background:#6FD3A3;align-self:center}
+.hspace{flex:1}
+.hnav{display:flex;gap:4px}
+.hnav button{background:none;border:0;color:#CFE8DC;font:inherit;font-size:14px;padding:7px 12px;border-radius:999px;cursor:pointer}
+.hnav button:hover{background:rgba(255,255,255,.10);color:#fff}
+.hnav button.on{background:rgba(255,255,255,.16);color:#fff}
+.langbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font:inherit;font-size:13.5px;
+ padding:7px 15px;border-radius:999px;cursor:pointer;flex:none}
+.langbtn:hover{background:rgba(255,255,255,.2)}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--g-deep) 0%,#13573A 55%,var(--g-dark) 100%);color:#fff;position:relative;overflow:hidden}
+.hero svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.13}
+.hero .wrap{position:relative;padding:56px 24px 42px}
+.hero h1{color:#fff;font-size:35px;letter-spacing:-.4px;max-width:21ch;margin-bottom:12px}
+.hero p.sub{color:#C9E7D8;font-size:16px;max-width:60ch;margin:0 0 26px}
+.searchbox{background:#fff;border-radius:14px;padding:7px 7px 7px 18px;display:flex;align-items:center;gap:10px;
+ box-shadow:0 12px 34px rgba(0,0,0,.18);max-width:760px}
+html[dir=rtl] .searchbox{padding:7px 18px 7px 7px}
+.searchbox .spark{flex:none;color:var(--g);display:flex}
+.searchbox input{flex:1;border:0;outline:0;font:inherit;font-size:16px;color:var(--ink);background:none;padding:10px 0}
+.searchbox input::placeholder{color:#9AA2AD}
+.gobtn{flex:none;background:var(--g);color:#fff;border:0;font:inherit;font-weight:600;font-size:15px;
+ padding:12px 26px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.gobtn:hover{background:var(--g-dark)}
+.gobtn:disabled{opacity:.6;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;max-width:860px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#EAF7F0;font:inherit;font-size:13.5px;
+ padding:8px 16px;border-radius:999px;cursor:pointer}
+.chip:hover{background:rgba(255,255,255,.22);color:#fff}
+.herofoot{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16)}
+.hf{display:flex;flex-direction:column}
+.hf b{font-size:20px;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.hf span{font-size:12.5px;color:#A9D6C1;letter-spacing:.03em;text-transform:uppercase}
+html[dir=rtl] .hf span{text-transform:none;letter-spacing:0}
+
+/* page body */
+main{padding:30px 0 70px;min-height:46vh}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px}
+.pad{padding:22px 24px}
+.sect{margin-bottom:18px}
+
+/* status strip */
+.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);
+ padding:11px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:500}
+.pill.ok{background:var(--g-pale);color:var(--g-dark);border:1px solid var(--g-line)}
+.pill.warn{background:var(--amber-bg);color:var(--amber);border:1px solid #F2DFA8}
+.pill.grey{background:#F3F4F6;color:var(--mute);border:1px solid var(--line)}
+.dotg{width:7px;height:7px;border-radius:50%;background:var(--g)}
+.dota{width:7px;height:7px;border-radius:50%;background:#C89B20}
+
+/* answer */
+.lead{font-size:15px;color:var(--mute);margin:0 0 8px}
+.answer{font-size:19.5px;line-height:1.55;color:var(--ink);font-weight:500;margin:0}
+html[dir=rtl] .answer{line-height:1.8}
+.aihdr{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+ color:var(--g-dark);font-weight:600;margin-bottom:10px}
+html[dir=rtl] .aihdr{letter-spacing:0;text-transform:none}
+
+/* official record */
+.rec{margin-top:16px}
+.recnav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 0 0;margin-bottom:0}
+.recnav button{background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-size:14px;color:var(--mute);
+ padding:11px 14px;cursor:pointer;margin-bottom:-1px}
+.recnav button:hover{color:var(--ink)}
+.recnav button.on{color:var(--g-dark);border-bottom-color:var(--g);font-weight:600}
+.fieldgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);
+ border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
+.fld{background:#fff;padding:16px 18px}
+.fld .k{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:7px}
+html[dir=rtl] .fld .k{letter-spacing:0;text-transform:none;font-size:12.5px}
+.fld .v{font-size:14.5px;color:var(--body);white-space:pre-wrap}
+.fld.wide{grid-column:1/-1}
+.fld .xlang{display:inline-block;margin-top:7px;font-size:11.5px;color:var(--amber);background:var(--amber-bg);
+ border:1px solid #F2DFA8;border-radius:999px;padding:2px 9px}
+.steps{margin:0;padding-inline-start:20px}
+.steps li{margin-bottom:7px}
+.empty{color:#9AA2AD;font-style:italic;font-size:14px}
+
+/* sources */
+.src{display:flex;gap:14px;padding:16px 18px;border-top:1px solid var(--line)}
+.src:first-child{border-top:0}
+.cnum{flex:none;width:25px;height:25px;border-radius:7px;background:var(--g-pale);border:1px solid var(--g-line);
+ color:var(--g-dark);font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.src .t{font-weight:600;color:var(--ink);font-size:15px}
+.src .m{font-size:13px;color:var(--mute);margin-top:3px}
+.src a{font-size:13.5px}
+.vbadge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--g-dark);
+ background:var(--g-pale);border:1px solid var(--g-line);border-radius:999px;padding:2px 9px;margin-inline-start:8px}
+
+details.acc{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px}
+details.acc>summary{cursor:pointer;padding:14px 18px;font-weight:600;color:var(--ink);font-size:14.5px;list-style:none;
+ display:flex;justify-content:space-between;align-items:center}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"+";color:var(--mute);font-weight:400;font-size:18px}
+details.acc[open]>summary::after{content:"–"}
+details.acc .inner{padding:0 18px 18px}
+.ev{border-inline-start:3px solid var(--g-line);padding:4px 0 4px 14px;margin-bottom:14px;font-size:14px}
+html[dir=rtl] .ev{padding:4px 14px 4px 0}
+.ev .m{font-size:12px;color:var(--mute);margin-bottom:4px}
+
+.fups{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.fup{background:#fff;border:1px solid var(--g-line);color:var(--g-dark);font:inherit;font-size:13.5px;
+ padding:8px 15px;border-radius:999px;cursor:pointer}
+.fup:hover{background:var(--g-pale)}
+
+.note{background:var(--g-pale);border-inline-start:3px solid var(--g);border-radius:0 10px 10px 0;padding:13px 16px;font-size:14px;color:var(--body)}
+html[dir=rtl] .note{border-radius:10px 0 0 10px}
+.note.warn{background:var(--amber-bg);border-color:#C89B20}
+.unv{margin:0;padding-inline-start:18px}
+.unv li{margin-bottom:5px}
+
+/* skeleton */
+.sk{background:linear-gradient(90deg,#EEF2F0 25%,#F7FAF8 50%,#EEF2F0 75%);background-size:200% 100%;
+ animation:sh 1.3s infinite;border-radius:7px;height:14px;margin-bottom:10px}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.thinking{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:16px}
+.spin{width:15px;height:15px;border:2px solid var(--g-line);border-top-color:var(--g);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* browse */
+.agency{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.acard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;text-align:start}
+.acard:hover{border-color:var(--g-line);background:var(--g-pale)}
+.acard .n{font-weight:600;color:var(--ink);font-size:14.5px}
+.acard .c{font-size:12.5px;color:var(--mute);margin-top:4px}
+
+footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;font-size:13px;color:var(--mute)}
+.discl{background:#fff;border:1px solid #F2DFA8;border-inline-start:3px solid #C89B20;border-radius:0 10px 10px 0;
+ padding:13px 16px;font-size:13.5px;color:var(--body);margin-top:14px}
+html[dir=rtl] .discl{border-radius:10px 0 0 10px}
+@media(max-width:700px){
+ .hero h1{font-size:27px}.hero .wrap{padding:38px 20px 32px}
+ .searchbox{flex-wrap:wrap;padding:12px}.gobtn{width:100%;justify-content:center}
+ .hnav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap hrow">
+  <a class="brand" href="#"><span class="ar">دليل</span><span class="dot"></span><span>Dalil</span></a>
+  <div class="hspace"></div>
+  <nav class="hnav" id="nav"></nav>
+  <button class="langbtn" id="lang">العربية</button>
+ </div>
+</header>
+
+<section class="hero">
+ <svg class="pat" aria-hidden="true"><defs>
+  <pattern id="gp" width="72" height="72" patternUnits="userSpaceOnUse">
+   <g fill="none" stroke="#fff" stroke-width="1">
+    <path d="M36 2 L70 36 L36 70 L2 36 Z"/><path d="M36 16 L56 36 L36 56 L16 36 Z"/>
+    <path d="M0 0 L14 0 M58 0 L72 0 M0 72 L14 72 M58 72 L72 72"/>
+    <circle cx="36" cy="36" r="5"/>
+   </g></pattern></defs>
+  <rect width="100%" height="100%" fill="url(#gp)"/></svg>
+ <div class="wrap">
+  <h1 id="heroH">Saudi public services, answered from the official source.</h1>
+  <p class="sub" id="heroP">Ask in Arabic or English, however you'd say it. Every answer is built from official service records and links back to the page it came from.</p>
+  <div class="searchbox">
+   <span class="spark"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5 13.9 11.4 12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13z"/></svg></span>
+   <input id="q" autocomplete="off" placeholder="How do I renew my driving licence?">
+   <button class="gobtn" id="go"><span id="goTxt">Ask</span></button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="herofoot">
+   <div class="hf"><b>910</b><span id="s1">official records</span></div>
+   <div class="hf"><b>11</b><span id="s2">government sources</span></div>
+   <div class="hf"><b>9,141</b><span id="s3">evidence passages</span></div>
+   <div class="hf"><b id="capd">Oct 2026</b><span id="s4">captured</span></div>
+  </div>
+ </div>
+</section>
+
+<main><div class="wrap">
+ <div id="pane-ask">
+   <div id="out"></div>
+   <div id="intro">
+     <div class="card pad sect">
+       <h2 id="iH" style="font-size:19px;margin-bottom:8px">How Dalil answers</h2>
+       <p id="iP" style="margin:0 0 14px;font-size:14.5px">Dalil never writes procedures from memory. It retrieves the matching official service records, then shows you the official text itself: eligibility, requirements, steps, fees and processing time, exactly as the agency published them. The plain-language summary on top is written only from those records and is checked against them before you see it.</p>
+       <div class="fieldgrid" id="howgrid"></div>
+     </div>
+   </div>
+ </div>
+ <div id="pane-browse" class="hide"><div id="browseOut"></div></div>
+ <div id="pane-about" class="hide"><div id="aboutOut"></div></div>
+</div></main>
+
+<footer><div class="wrap">
+ <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between">
+  <div><b style="color:var(--ink)">Dalil · دليل</b> <span id="fTag">— bilingual grounded answers for Saudi public services</span></div>
+  <div><a href="https://github.com/emanmusheer2008-glitch/dalil-ai">Repository</a> · <a href="https://emanmusheer2008.pythonanywhere.com/docs">API</a></div>
+ </div>
+ <div class="discl" id="discl"></div>
+</div></footer>
+
+<script>
+const API='https://emanmusheer2008.pythonanywhere.com';
+let LANG='en', LAST=null, RECLANG=null, CACHE={}, SVC={};
+const $=i=>document.getElementById(i);
+
+const T={
+ en:{dir:'ltr',ask:'Ask',heroH:'Saudi public services, answered from the official source.',
+  heroP:"Ask in Arabic or English, however you'd say it. Every answer is built from official service records and links back to the page it came from.",
+  ph:'How do I renew my driving licence?',
+  nav:['Ask','Browse services','About'],
+  s:['official records','government sources','evidence passages','captured'],
+  chips:["How do I renew my driving licence?","I lost my passport what do I do","How can I check traffic violations?","How do I reserve a trade name?","What do I need to issue a commercial registration?"],
+  iH:'How Dalil answers',
+  iP:'Dalil never writes procedures from memory. It retrieves the matching official service records, then shows you the official text itself: eligibility, requirements, steps, fees and processing time, exactly as the agency published them. The plain-language summary on top is written only from those records and is checked against them before you see it.',
+  how:[['1 · Retrieve','A multilingual retriever searches 910 official service records and ranks them by what you are trying to do: issue, renew, cancel, replace, pay or dispute.'],
+       ['2 · Ground','A language model rewrites only the retrieved evidence in your language. It is never the source of a fact.'],
+       ['3 · Validate','Every point must cite the evidence. Uncited claims, invented numbers and generated links are stripped out automatically.'],
+       ['4 · Show the original','The full official record is displayed underneath, verbatim, with the agency page linked and the capture date shown.']],
+  lead:'Matched service',summary:'Plain-language summary',record:'The official record',
+  evid:'Evidence behind this answer',sources:'Official sources',fups:'Follow-up questions',
+  unv:'Dalil could not verify',thinking:'Searching the official records…',
+  fields:{description:'What this service is',eligibility:'Who can use it',requirements:'Requirements',
+    required_documents:'Required documents',steps:'Steps',fees:'Fees',processing_time:'Processing time',
+    target_audience:'Who it is for',service_languages:'Service languages',notes:'Notes',category:'Category'},
+  none:'Not stated in the official record',
+  xlang:'From the Arabic version of this record',
+  verified:'Verified official capture',captured:'Captured',open:'Open the official page',
+  aiOn:'AI summary written from the cited evidence',
+  aiOff:'Showing the official text verbatim',
+  rl:'The AI summary layer is rate-limited right now (free tier). The official record below is unaffected and is the authoritative content either way.',
+  nomatch:'Dalil has no official record covering that. Rather than guess, here is what came closest.',
+  related:'Closest official services',
+  possible:'Dalil is not fully confident this is the right service. Check the official page before acting on it.',
+  browse:'Browse the sources',browseP:'910 service records captured from 11 Saudi government domains between 30 September and 3 October 2026, each with its source URL and a SHA-256 of the captured page.',
+  aboutH:'About Dalil',
+  discl:'Dalil is an independent educational project. It is not affiliated with or endorsed by the Government of Saudi Arabia and is not an official government service. Always confirm details on the official page linked in each answer.',
+  err:'The engine did not respond. It may be waking up after being idle, which can take a few seconds.',
+  retry:'Try again'},
+ ar:{dir:'rtl',ask:'اسأل',heroH:'الخدمات العامة السعودية، بإجابة من المصدر الرسمي.',
+  heroP:'اسأل بالعربية أو بالإنجليزية، وبأي صيغة تريد. كل إجابة مبنية على سجلات الخدمات الرسمية وتعيدك إلى الصفحة التي جاءت منها.',
+  ph:'كيف أجدد رخصة القيادة؟',
+  nav:['اسأل','تصفح الخدمات','عن دليل'],
+  s:['سجل رسمي','جهة حكومية','مقطع إثبات','تاريخ الالتقاط'],
+  chips:["كيف أجدد رخصة القيادة؟","ابي احجز اسم تجاري","كيف أستعلم عن المخالفات المرورية؟","ضاع جواز سفري وش أسوي؟","وش المطلوب لإصدار سجل تجاري؟"],
+  iH:'كيف يجيب دليل',
+  iP:'لا يكتب دليل الإجراءات من الذاكرة أبداً. يسترجع سجلات الخدمات الرسمية المطابقة، ثم يعرض النص الرسمي نفسه: الأهلية والمتطلبات والخطوات والرسوم ومدة الإنجاز، كما نشرتها الجهة. الملخّص المبسّط في الأعلى مكتوب من هذه السجلات فقط، ويُفحص عليها قبل عرضه.',
+  how:[['١ · الاسترجاع','محرك بحث متعدد اللغات يبحث في ٩١٠ سجلات رسمية ويرتبها حسب ما تريد فعله: إصدار أو تجديد أو إلغاء أو استبدال أو سداد أو اعتراض.'],
+       ['٢ · التأريض','نموذج لغوي يعيد صياغة الأدلة المسترجَعة فقط بلغتك. وهو ليس مصدراً لأي معلومة.'],
+       ['٣ · التحقق','كل نقطة يجب أن تستشهد بالدليل. تُحذف تلقائياً أي ادعاءات بلا مصدر أو أرقام مُختلَقة أو روابط مُولّدة.'],
+       ['٤ · عرض الأصل','يُعرض السجل الرسمي كاملاً بالأسفل نصاً حرفياً، مع رابط صفحة الجهة وتاريخ الالتقاط.']],
+  lead:'الخدمة المطابقة',summary:'ملخّص مبسّط',record:'السجل الرسمي',
+  evid:'الأدلة خلف هذه الإجابة',sources:'المصادر الرسمية',fups:'أسئلة متابعة',
+  unv:'ما لم يتمكن دليل من التحقق منه',thinking:'جارٍ البحث في السجلات الرسمية…',
+  fields:{description:'ما هذه الخدمة',eligibility:'من يمكنه الاستفادة',requirements:'المتطلبات',
+    required_documents:'المستندات المطلوبة',steps:'الخطوات',fees:'الرسوم',processing_time:'مدة الإنجاز',
+    target_audience:'الفئة المستهدفة',service_languages:'لغات الخدمة',notes:'ملاحظات',category:'التصنيف'},
+  none:'غير مذكور في السجل الرسمي',
+  xlang:'من النسخة الإنجليزية لهذا السجل',
+  verified:'التقاط رسمي موثّق',captured:'تاريخ الالتقاط',open:'فتح الصفحة الرسمية',
+  aiOn:'ملخّص مكتوب من الأدلة المستشهد بها',
+  aiOff:'عرض النص الرسمي حرفياً',
+  rl:'طبقة الملخّص الذكي محدودة المعدل حالياً (الباقة المجانية). السجل الرسمي بالأسفل غير متأثر وهو المرجع في الحالتين.',
+  nomatch:'لا يوجد لدى دليل سجل رسمي يغطي ذلك. وبدلاً من التخمين، هذه أقرب الخدمات.',
+  related:'أقرب الخدمات الرسمية',
+  possible:'دليل ليس واثقاً تماماً أن هذه هي الخدمة الصحيحة. راجع الصفحة الرسمية قبل التصرف.',
+  browse:'تصفّح المصادر',browseP:'٩١٠ سجلات خدمات التُقطت من ١١ نطاقاً حكومياً سعودياً بين ٣٠ سبتمبر و٣ أكتوبر ٢٠٢٦، لكل منها رابط مصدره وبصمة SHA-256 للصفحة الملتقَطة.',
+  aboutH:'عن دليل',
+  discl:'دليل مشروع تعليمي مستقل، وليس تابعاً للحكومة السعودية أو معتمداً منها، وليس خدمة حكومية رسمية. تأكد دائماً من التفاصيل في الصفحة الرسمية المرفقة مع كل إجابة.',
+  err:'لم يستجب المحرك. قد يكون في طور الاستيقاظ بعد فترة خمول، وقد يستغرق ذلك بضع ثوانٍ.',
+  retry:'أعد المحاولة'}
+};
+const t=()=>T[LANG];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- language ---------- */
+function applyLang(){
+ const d=t();
+ document.documentElement.lang=LANG; document.documentElement.dir=d.dir;
+ $('lang').textContent = LANG==='en'?'العربية':'English';
+ $('heroH').textContent=d.heroH; $('heroP').textContent=d.heroP;
+ $('q').placeholder=d.ph; $('goTxt').textContent=d.ask;
+ ['s1','s2','s3','s4'].forEach((id,i)=>$(id).textContent=d.s[i]);
+ $('iH').textContent=d.iH; $('iP').textContent=d.iP;
+ $('discl').textContent=d.discl;
+ $('fTag').textContent = LANG==='en' ? '— bilingual grounded answers for Saudi public services' : '— إجابات مؤرَّضة ثنائية اللغة للخدمات العامة السعودية';
+ $('chips').innerHTML=d.chips.map(c=>`<button class="chip">${esc(c)}</button>`).join('');
+ $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;ask(b.textContent)});
+ $('nav').innerHTML=d.nav.map((n,i)=>`<button data-p="${['ask','browse','about'][i]}">${esc(n)}</button>`).join('');
+ $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>pane(b.dataset.p));
+ $('howgrid').innerHTML=d.how.map(([k,v])=>`<div class="fld"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('');
+ pane(CURPANE,true);
+ if(LAST) render(LAST);
+}
+$('lang').onclick=()=>{LANG=LANG==='en'?'ar':'en';RECLANG=null;applyLang()};
+
+let CURPANE='ask';
+function pane(p,keep){
+ CURPANE=p;
+ ['ask','browse','about'].forEach(x=>$('pane-'+x).classList.toggle('hide',x!==p));
+ $('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ if(p==='browse') browse();
+ if(p==='about') about();
+ if(!keep) window.scrollTo({top:document.querySelector('main').offsetTop-70,behavior:'smooth'});
+}
+
+/* ---------- ask ---------- */
+$('go').onclick=()=>ask($('q').value);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask($('q').value)});
+
+async function ask(question){
+ question=(question||'').trim(); if(!question) return;
+ pane('ask',true); $('intro').classList.add('hide');
+ const key=LANG+'::'+question.toLowerCase();
+ if(CACHE[key]){LAST=CACHE[key];render(LAST);return}
+ $('go').disabled=true;
+ $('out').innerHTML=`<div class="thinking"><span class="spin"></span>${esc(t().thinking)}</div>
+   <div class="card pad"><div class="sk" style="width:38%"></div><div class="sk" style="width:92%;height:22px"></div>
+   <div class="sk" style="width:76%"></div><div class="sk" style="width:84%"></div></div>`;
+ window.scrollTo({top:document.querySelector('main').offsetTop-70,behavior:'smooth'});
+ try{
+  const r=await fetch(API+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({question,language:LANG})});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  const ids=(j.sources||[]).slice(0,3).map(s=>s.service_id);
+  await Promise.all(ids.map(async id=>{ if(SVC[id])return;
+     try{const x=await fetch(API+'/services/'+encodeURIComponent(id)); if(x.ok) SVC[id]=await x.json()}catch(e){} }));
+  CACHE[key]=j; LAST=j; render(j);
+ }catch(e){
+  $('out').innerHTML=`<div class="card pad"><div class="note warn">${esc(t().err)}</div>
+    <button class="fup" style="margin-top:12px" onclick="ask(${JSON.stringify(question).replace(/"/g,'&quot;')})">${esc(t().retry)}</button></div>`;
+ }finally{$('go').disabled=false}
+}
+
+function fieldsOf(rec,lang){
+ if(!rec) return null;
+ const prim = lang==='ar' ? rec.ar : rec.en;
+ const alt  = lang==='ar' ? rec.en : rec.ar;
+ return {prim:prim||{},alt:alt||{}};
+}
+
+function renderRecord(rec){
+ const d=t(); const L=RECLANG||LANG;
+ const f=fieldsOf(rec,L); if(!f) return '';
+ const order=['description','eligibility','requirements','required_documents','steps','fees','processing_time','target_audience','service_languages','notes'];
+ const wide=new Set(['description','eligibility','requirements','required_documents','steps','notes']);
+ let html='';
+ for(const k of order){
+  let v=f.prim[k], from='';
+  if(!v && f.alt[k]){v=f.alt[k];from=`<span class="xlang">${esc(L==='ar'?d.xlang:T.en.xlang)}</span>`}
+  if(!v) continue;
+  let body;
+  if(k==='steps'){
+   const parts=String(v).split(/\s*(?:\d+[\).\-]\s+|[•\-–]\s+|\n)+/).map(s=>s.trim()).filter(s=>s.length>2);
+   body = parts.length>1 ? `<ol class="steps">${parts.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>` : `<div class="v">${esc(v)}</div>`;
+  } else body=`<div class="v">${esc(v)}</div>`;
+  html+=`<div class="fld${wide.has(k)?' wide':''}"><div class="k">${esc(d.fields[k]||k)}</div>${body}${from}</div>`;
+ }
+ const miss=order.filter(k=>!f.prim[k]&&!f.alt[k]&&['fees','processing_time','required_documents'].includes(k));
+ for(const k of miss) html+=`<div class="fld"><div class="k">${esc(d.fields[k])}</div><div class="empty">${esc(d.none)}</div></div>`;
+ const meta=`<div class="fld wide" style="background:var(--g-pale)">
+   <div class="k">${esc(d.captured)}</div>
+   <div class="v" style="font-size:13.5px">${esc(rec.captured_at||rec.last_verified||'')} · ${esc(rec.source_domain||'')}
+   ${rec.source_sha256?` · SHA-256 ${esc(String(rec.source_sha256).slice(0,16))}…`:''}
+   ${rec.service_channel?`<br>${esc(rec.service_channel)}`:''}</div></div>`;
+ const url=f.prim.official_url||f.alt.official_url;
+ const link=url?`<div style="margin-top:14px"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(d.open)} ↗</a></div>`:'';
+ return `<div class="fieldgrid">${html}${meta}</div>${link}`;
+}
+
+function render(j){
+ const d=t();
+ const rl = j.ai_enabled && !j.ai_used && j.ai_fallback_reason==='rate_limited';
+ let h='';
+
+ h+=`<div class="status">
+   <span class="pill ${j.ai_used?'ok':'grey'}"><span class="${j.ai_used?'dotg':'dota'}"></span>${esc(j.ai_used?d.aiOn:d.aiOff)}</span>
+   ${j.response_type==='possible_match'?`<span class="pill warn">${esc(d.possible.split('.')[0])}</span>`:''}
+   <span style="margin-inline-start:auto;font-variant-numeric:tabular-nums">${Math.round(j.latency_ms)} ms · ${esc(j.runtime)}${j.redactions_applied?` · ${j.redactions_applied} redacted`:''}</span>
+ </div>`;
+
+ if(rl) h+=`<div class="note warn sect">${esc(d.rl)}</div>`;
+
+ if(j.response_type==='unsupported'||(!j.sources||!j.sources.length)){
+  h+=`<div class="card pad sect"><div class="note warn">${esc(j.message||d.nomatch)}</div></div>`;
+  if(j.related_services&&j.related_services.length){
+   h+=`<div class="card sect"><div class="pad" style="padding-bottom:4px"><h2 style="font-size:17px">${esc(d.related)}</h2></div>`;
+   h+=j.related_services.map(s=>srcRow(s)).join('')+`</div>`;
+  }
+  $('out').innerHTML=h; wireFups(); return;
+ }
+
+ h+=`<div class="card pad sect">`;
+ if(j.lead) h+=`<div class="lead">${esc(j.lead)}</div>`;
+ if(j.answer){ h+=`<div class="aihdr">✦ ${esc(d.summary)}</div><p class="answer">${esc(j.answer)}</p>`; }
+ if(j.sections&&j.sections.length){
+  h+=`<div class="fieldgrid" style="margin-top:16px">`;
+  for(const s of j.sections){
+   const pts=(s.points||[]).map(p=>`<li>${esc(p.text)}${p.citation?` <sup style="color:var(--g-dark)">[${p.citation}]</sup>`:''}</li>`).join('');
+   h+=`<div class="fld wide"><div class="k">${esc(s.title||s.key)}</div><ul class="steps">${pts}</ul></div>`;
+  }
+  h+=`</div>`;
+ }
+ if(j.unverified_information&&j.unverified_information.length){
+  h+=`<div class="note warn" style="margin-top:14px"><b>${esc(d.unv)}</b><ul class="unv" style="margin-top:6px">`
+   +j.unverified_information.map(u=>`<li>${esc(u)}</li>`).join('')+`</ul></div>`;
+ }
+ if(j.notes&&j.notes.length) h+=`<div class="note" style="margin-top:12px">${j.notes.map(esc).join('<br>')}</div>`;
+ h+=`</div>`;
+
+ const main=(j.sources&&j.sources[0])?SVC[j.sources[0].service_id]:null;
+ if(main){
+  const other = RECLANG ? (RECLANG==='ar'?'en':'ar') : (LANG==='ar'?'en':'ar');
+  h+=`<div class="card sect"><div class="pad" style="padding-bottom:0">
+    <h2 style="font-size:17px;margin-bottom:2px">${esc(d.record)}</h2>
+    <div class="lead" style="margin-bottom:12px">${esc((RECLANG==='ar'?main.ar:RECLANG==='en'?main.en:(LANG==='ar'?main.ar:main.en)||{}).title||'')}
+      <span class="vbadge">✓ ${esc(d.verified)}</span></div>
+    <div class="recnav">
+      <button class="on" data-rl="${LANG}">${LANG==='ar'?'العربية':'English'}</button>
+      <button data-rl="${other}">${other==='ar'?'العربية':'English'}</button>
+    </div>${renderRecord(main)}</div><div style="height:18px"></div></div>`;
+ }
+
+ if(j.evidence&&j.evidence.length){
+  h+=`<details class="acc sect"><summary>${esc(d.evid)} (${j.evidence.length})</summary><div class="inner">`
+   +j.evidence.slice(0,8).map(e=>`<div class="ev"><div class="m">${esc(e.service_title||e.title||'')} ${e.field?'· '+esc(e.field):''}</div>${esc((e.text||'').slice(0,700))}</div>`).join('')
+   +`</div></details>`;
+ }
+
+ if(j.sources&&j.sources.length){
+  h+=`<div class="card sect"><div class="pad" style="padding-bottom:4px"><h2 style="font-size:17px">${esc(d.sources)}</h2></div>`
+   +j.sources.map(s=>srcRow(s)).join('')+`</div>`;
+ }
+
+ if(j.follow_up_suggestions&&j.follow_up_suggestions.length){
+  h+=`<div class="card pad sect"><h2 style="font-size:15px;margin-bottom:10px">${esc(d.fups)}</h2>
+    <div class="fups">${j.follow_up_suggestions.map(f=>`<button class="fup">${esc(f)}</button>`).join('')}</div></div>`;
+ }
+ $('out').innerHTML=h;
+ wireFups();
+ document.querySelectorAll('.recnav button').forEach(b=>b.onclick=()=>{RECLANG=b.dataset.rl;render(LAST)});
+}
+
+function srcRow(s){
+ const d=t();
+ return `<div class="src"><div class="cnum">${esc(s.citation||'·')}</div><div>
+  <div class="t">${esc(s.title||'')}</div>
+  <div class="m">${esc(s.agency||'')}${s.service_id?` · <code style="font-size:12px">${esc(s.service_id)}</code>`:''}</div>
+  ${s.official_url?`<a href="${esc(s.official_url)}" target="_blank" rel="noopener">${esc(d.open)} ↗</a>`:''}
+ </div></div>`;
+}
+function wireFups(){
+ document.querySelectorAll('.fup').forEach(b=>{ if(b.getAttribute('onclick'))return;
+  b.onclick=()=>{$('q').value=b.textContent;ask(b.textContent)} });
+}
+
+/* ---------- browse ---------- */
+let AG=null;
+async function browse(){
+ const d=t();
+ if(AG){paintBrowse();return}
+ $('browseOut').innerHTML=`<div class="card pad"><div class="sk" style="width:30%"></div><div class="sk" style="width:80%"></div></div>`;
+ try{const r=await fetch(API+'/agencies'); AG=await r.json(); paintBrowse()}
+ catch(e){$('browseOut').innerHTML=`<div class="card pad"><div class="note warn">${esc(d.err)}</div></div>`}
+}
+function paintBrowse(){
+ const d=t();
+ const cards=(AG||[]).map(a=>`<div class="acard"><div class="n">${esc(a.name_en||a.name||a.agency||'')}</div>
+   <div class="c">${esc(a.name_ar||'')}${a.service_count!=null?` · ${a.service_count}`:''}${a.domain?` · ${esc(a.domain)}`:''}</div></div>`).join('');
+ $('browseOut').innerHTML=`<div class="card pad sect"><h2 style="font-size:19px;margin-bottom:6px">${esc(d.browse)}</h2>
+   <p style="margin:0 0 16px;font-size:14.5px">${esc(d.browseP)}</p>
+   <div class="agency">${cards}</div></div>`;
+}
+
+/* ---------- about ---------- */
+function about(){
+ const d=t();
+ $('aboutOut').innerHTML=`<div class="card pad sect"><h2 style="font-size:19px;margin-bottom:8px">${esc(d.aboutH)}</h2>
+  <p style="margin:0 0 14px;font-size:14.5px">${esc(d.iP)}</p>
+  <div class="fieldgrid">${d.how.map(([k,v])=>`<div class="fld"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>
+  <div class="discl">${esc(d.discl)}</div></div>`;
+}
+
+applyLang();
+</script>
+</body>
+</html>
