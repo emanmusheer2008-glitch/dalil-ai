@@ -77,8 +77,10 @@ main{min-width:0}
   linear-gradient(152deg,#07301F 0%,#0C4229 34%,#114A31 62%,#17603E 100%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:radial-gradient(130% 100% at 50% 0%,transparent 42%,rgba(4,26,17,.55) 100%)}
-.hero .pat{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);display:block;opacity:.085;animation:drift 150s linear infinite}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-190px,-190px)}}
+.hero .pat{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);display:block;opacity:.17;animation:drift 170s linear infinite;
+ -webkit-mask-image:radial-gradient(135% 105% at 88% -5%,#000 0%,rgba(0,0,0,.55) 38%,transparent 70%);
+ mask-image:radial-gradient(135% 105% at 88% -5%,#000 0%,rgba(0,0,0,.55) 38%,transparent 70%)}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-180px,-180px)}}
 @keyframes drift2{from{transform:scale(2.1) translate(0,0)}to{transform:scale(2.1) translate(35px,-35px)}}
 .orb{position:absolute;border-radius:50%;filter:blur(42px);pointer-events:none;mix-blend-mode:screen}
 .orb.a{width:520px;height:520px;top:-250px;inset-inline-end:-120px;background:rgba(79,208,146,.40);animation:float1 17s ease-in-out infinite}
@@ -710,10 +712,12 @@ function paintAsk(){
  const d=t();
  $('p-ask').innerHTML=`
  <section class="hero">
-  <svg class="pat" aria-hidden="true"><defs><pattern id="gp" width="190" height="190" patternUnits="userSpaceOnUse">
-   <g fill="none" stroke="#fff" stroke-width="1.15" stroke-opacity=".9">
-    <path d="M95 14 L176 95 L95 176 L14 95 Z"/>
-    <circle cx="95" cy="95" r="9"/>
+  <svg class="pat" aria-hidden="true"><defs><pattern id="gp" width="180" height="180" patternUnits="userSpaceOnUse">
+   <g fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M90.0 44.0 L103.5 57.5 L122.5 57.5 L122.5 76.5 L136.0 90.0 L122.5 103.5 L122.5 122.5 L103.5 122.5 L90.0 136.0 L76.5 122.5 L57.5 122.5 L57.5 103.5 L44.0 90.0 L57.5 76.5 L57.5 57.5 L76.5 57.5 Z"/>
+    <path d="M58.0 58.0 L122.0 58.0 L122.0 122.0 L58.0 122.0 Z" stroke-opacity=".5"/>
+    <path d="M90.0 44.7 L135.3 90.0 L90.0 135.3 L44.7 90.0 Z" stroke-opacity=".5"/>
+    <circle cx="90" cy="90" r="7" stroke-opacity=".75"/>
    </g>
   </pattern></defs><rect width="100%" height="100%" fill="url(#gp)"/></svg>
   <svg class="ribbon" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
