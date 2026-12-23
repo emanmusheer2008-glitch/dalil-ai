@@ -296,6 +296,85 @@ html[dir=rtl] .vsh{letter-spacing:0;text-transform:none;font-size:13.5px}
 .bn b{display:block;font-size:27px;color:var(--g2);font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .bn span{font-size:13px;color:var(--mute);display:block;margin-top:3px}
 
+/* ---- big hero ---- */
+.hero .inner{padding-top:62px;padding-bottom:0}
+.hero h1{font-size:clamp(32px,4.4vw,54px);line-height:1.07;letter-spacing:-1.3px;max-width:15ch;font-weight:600}
+.hero h1 em{font-style:normal;background:linear-gradient(95deg,#8FEFC0,#49C98A 55%,#B6F5D6);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:17px;max-width:46ch;color:#BFE3D1;margin-bottom:26px}
+.ribbon{position:absolute;top:-16%;inset-inline-end:-18%;width:78%;height:135%;pointer-events:none;z-index:0;opacity:.95}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:40px;align-items:center;position:relative;z-index:3}
+@media(max-width:1080px){.herogrid{grid-template-columns:1fr}.prevwrap{display:none}}
+.hero .wm{position:absolute;inset-inline-start:-2%;bottom:-26%;font-size:300px;line-height:1;color:rgba(255,255,255,.035);
+ font-weight:600;pointer-events:none;user-select:none;z-index:1}
+
+/* floating product preview */
+.prevwrap{position:relative;transform:perspective(1300px) rotateY(-9deg) rotateX(3deg);z-index:3}
+.prev{background:rgba(255,255,255,.97);border-radius:17px;box-shadow:0 30px 70px rgba(2,22,13,.42);overflow:hidden;
+ animation:bob 7s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.prev .ph{background:var(--pale);border-bottom:1px solid var(--gline);padding:11px 15px;display:flex;align-items:center;gap:7px}
+.prev .ph .q{font-size:12.5px;color:var(--g2);font-weight:600}
+.prev .pb{padding:15px}
+.prev .vb{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--g2);background:var(--pale);
+ border:1px solid var(--gline);border-radius:999px;padding:2px 9px;margin-bottom:9px}
+.prev h4{font-size:14.5px;margin-bottom:4px;color:var(--ink)}
+.prev .ag{font-size:11.5px;color:var(--mute);margin-bottom:11px}
+.prev .fl{border-top:1px solid var(--line);padding:9px 0}
+.prev .fk{font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:2px}
+.prev .fv{font-size:12.3px;color:var(--body);line-height:1.5}
+.prev .lk{font-size:11.5px;color:var(--g2);margin-top:9px;display:block}
+.pbadge{position:absolute;background:#fff;border-radius:11px;box-shadow:0 12px 30px rgba(2,22,13,.3);
+ padding:9px 13px;font-size:11.5px;display:flex;align-items:center;gap:8px;z-index:4}
+.pbadge b{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pbadge span{color:var(--mute);font-size:10.5px}
+.pb1{inset-inline-start:-54px;top:16%;animation:bob 7s ease-in-out .8s infinite}
+.pb2{inset-inline-end:-38px;bottom:13%;animation:bob 7s ease-in-out 1.6s infinite}
+
+/* agency strip */
+.strip{background:#fff;border-bottom:1px solid var(--line);overflow:hidden;padding:17px 0}
+.strip .run{display:flex;gap:44px;width:max-content;animation:run 46s linear infinite;align-items:center}
+.strip:hover .run{animation-play-state:paused}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.strip .it{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:13px;color:var(--mute)}
+.strip .it i{width:7px;height:7px;border-radius:2px;display:block;flex:none}
+.striplbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9AA2AD;font-weight:600;
+ text-align:center;margin-bottom:12px}
+
+/* bento */
+.band{padding:58px 0}
+.band.mint{background:linear-gradient(180deg,#F1FAF5,#F6F9F7)}
+.band.dark{background:linear-gradient(165deg,#0A3522,#114A31);color:#CFEEDE}
+.band.dark h2,.band.dark h3{color:#fff}
+.eyebrow{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--g);font-weight:600;margin-bottom:11px}
+.band.dark .eyebrow{color:#6FD3A3}
+html[dir=rtl] .eyebrow{letter-spacing:0;text-transform:none;font-size:13px}
+.bandh{font-size:clamp(25px,3vw,36px);letter-spacing:-.8px;max-width:19ch;line-height:1.14;margin-bottom:10px}
+.bandp{font-size:16px;max-width:56ch;margin:0 0 30px;color:var(--mute)}
+.band.dark .bandp{color:#9FCCB6}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}
+@media(max-width:900px){.bento{grid-template-columns:1fr}}
+.bx{border-radius:19px;padding:24px 26px;position:relative;overflow:hidden;min-height:184px;display:flex;flex-direction:column}
+.bx h3{font-size:18px;margin-bottom:7px;letter-spacing:-.3px}
+.bx p{margin:0;font-size:14.2px;line-height:1.6}
+.bx.g4{grid-column:span 4}.bx.g3{grid-column:span 3}.bx.g2{grid-column:span 2}
+@media(max-width:900px){.bx.g4,.bx.g3,.bx.g2{grid-column:span 1}}
+.bx.soft{background:linear-gradient(150deg,#E6F7EE,#D3F0E1);color:#14543A}
+.bx.soft h3{color:#0C3A26}
+.bx.deep{background:linear-gradient(150deg,#0F4A30,#1B8354);color:#CFEEDE}
+.bx.deep h3{color:#fff}
+.bx.plain{background:#fff;border:1px solid var(--line);color:var(--body)}
+.bx.ink{background:linear-gradient(150deg,#13261E,#1E3A2D);color:#B9DCCA}
+.bx.ink h3{color:#fff}
+.shot{margin-top:16px;background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(2,22,13,.16);padding:13px 15px;font-size:12px;color:var(--body)}
+.shot .k{font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.mini{display:flex;gap:9px;align-items:center;margin-top:5px}
+.big{font-size:40px;font-weight:600;letter-spacing:-1.4px;line-height:1;font-variant-numeric:tabular-nums}
+.hashline{font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;opacity:.8;margin-top:7px}
+.cta{display:inline-flex;align-items:center;gap:9px;background:var(--g);color:#fff;border:0;border-radius:12px;
+ padding:13px 26px;font-size:15px;font-weight:600;cursor:pointer;transition:.16s;margin-top:4px}
+.cta:hover{background:#17a067;transform:translateY(-2px);box-shadow:0 10px 26px rgba(27,131,84,.4)}
+
 /* scroll progress */
 #sp{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
  background:linear-gradient(90deg,#2FA86C,#6FD3A3);box-shadow:0 0 10px rgba(47,168,108,.6);transition:width .12s linear}
@@ -410,6 +489,23 @@ const T={en:{
  hint:'Arabic or English · never include ID numbers, OTPs or card details',
  chips:["How do I renew my driving licence?","I lost my passport what do I do","How can I check traffic violations?","How do I reserve a trade name?","What do I need to issue a commercial registration?"],
  stats:[['910','official records'],['11','government sources'],['9,141','evidence passages'],['Oct 2026','captured']],
+ h1a:'Saudi public services,',h1b:'answered from the official source.',
+ stripl:'Captured from 11 official Saudi government domains',
+ prevQ:'How do I reserve a trade name?',
+ b1h:'The official text, not a summary of it',
+ b1p:'Every answer opens the agency record underneath it: eligibility, requirements, the numbered steps, fees and processing time, in the words the agency published.',
+ b2h:'Auditable by design',
+ b2p:'Each record carries the page it came from, the date it was captured and a SHA-256 of that page.',
+ b3h:'Arabic and English, equally',
+ b3p:'Ask in formal English or informal Gulf Arabic. Where one language of a record is missing a field, Dalil fills it from the other and says so.',
+ b4h:'It refuses',
+ b4p:'Outside its 910 records, Dalil points you to the closest official service instead of writing a confident paragraph.',
+ b5h:'Every claim is cited',
+ b5p:'Uncited points, invented numbers and generated links are stripped before the answer reaches you.',
+ secH:'What makes an answer trustworthy',
+ secE:'The difference',
+ secP:'Fluency is easy. These four things are what a general assistant cannot give you about a government procedure.',
+ ctaH:'Ask it something',ctaP:'Try a real question in Arabic or English.',ctaB:'Ask Dalil',
  thinking:'Searching the official records…',
  stg:[['Retrieving','910 records'],['Ranking by intent','action-aware'],['Grounding','cited evidence only'],['Validating','citations and numbers']],
  lead:'Matched service',summary:'Plain-language summary',record:'The official record',
@@ -464,6 +560,23 @@ const T={en:{
  hint:'بالعربية أو الإنجليزية · لا تُدخل أرقام الهوية أو رموز التحقق أو بيانات البطاقات',
  chips:["كيف أجدد رخصة القيادة؟","ابي احجز اسم تجاري","كيف أستعلم عن المخالفات المرورية؟","ضاع جواز سفري وش أسوي؟","وش المطلوب لإصدار سجل تجاري؟"],
  stats:[['٩١٠','سجل رسمي'],['١١','جهة حكومية'],['٩٬١٤١','مقطع إثبات'],['أكتوبر ٢٠٢٦','تاريخ الالتقاط']],
+ h1a:'الخدمات العامة السعودية،',h1b:'بإجابة من المصدر الرسمي.',
+ stripl:'ملتقَطة من ١١ نطاقاً حكومياً سعودياً رسمياً',
+ prevQ:'كيف أحجز اسماً تجارياً؟',
+ b1h:'النص الرسمي، لا ملخّصاً له',
+ b1p:'كل إجابة تفتح تحتها سجل الجهة: الأهلية والمتطلبات والخطوات المرقّمة والرسوم ومدة الإنجاز، بالكلمات التي نشرتها الجهة.',
+ b2h:'قابل للتدقيق بحكم التصميم',
+ b2p:'كل سجل يحمل الصفحة التي جاء منها وتاريخ التقاطها وبصمة SHA-256 لتلك الصفحة.',
+ b3h:'العربية والإنجليزية بالتساوي',
+ b3p:'اسأل بالإنجليزية الرسمية أو بالعامية الخليجية. وحين ينقص حقل في إحدى لغتي السجل، يملؤه دليل من الأخرى ويوضّح ذلك.',
+ b4h:'يرفض',
+ b4p:'خارج سجلاته التسعمائة والعشرة، يدلّك دليل على أقرب خدمة رسمية بدل أن يكتب فقرة واثقة.',
+ b5h:'كل ادعاء مستشهد به',
+ b5p:'تُحذف النقاط بلا مصدر والأرقام المختلَقة والروابط المولَّدة قبل أن تصلك الإجابة.',
+ secH:'ما الذي يجعل الإجابة جديرة بالثقة',
+ secE:'الفرق',
+ secP:'الطلاقة سهلة. هذه الأمور الأربعة هي ما لا يستطيع مساعد عام أن يمنحك إياه في إجراء حكومي.',
+ ctaH:'جرّب سؤالاً',ctaP:'اسأل سؤالاً حقيقياً بالعربية أو الإنجليزية.',ctaB:'اسأل دليل',
  thinking:'جارٍ البحث في السجلات الرسمية…',
  stg:[['الاسترجاع','٩١٠ سجلات'],['الترتيب حسب القصد','واعٍ بالفعل'],['التأريض','أدلة مستشهد بها فقط'],['التحقق','الاستشهادات والأرقام']],
  lead:'الخدمة المطابقة',summary:'ملخّص مبسّط',record:'السجل الرسمي',
@@ -602,25 +715,95 @@ function paintAsk(){
    <g fill="none" stroke="#fff" stroke-width="1"><path d="M35 2 L68 35 L35 68 L2 35 Z"/><path d="M35 15 L55 35 L35 55 L15 35 Z"/><circle cx="35" cy="35" r="4.5"/></g>
   </pattern></defs><rect width="100%" height="100%" fill="url(#gp)"/></svg>
   <svg class="pat2" aria-hidden="true"><rect width="100%" height="100%" fill="url(#gp)"/></svg>
+  <svg class="ribbon" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="r1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6FF0B4" stop-opacity=".95"/><stop offset="55%" stop-color="#2FA86C" stop-opacity=".85"/><stop offset="100%" stop-color="#0E6B46" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="r2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFF6DC" stop-opacity=".75"/><stop offset="100%" stop-color="#49C98A" stop-opacity=".25"/></linearGradient>
+    <linearGradient id="r3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#17795F" stop-opacity=".8"/><stop offset="100%" stop-color="#8FEFC0" stop-opacity=".35"/></linearGradient>
+    <filter id="bl"><feGaussianBlur stdDeviation="16"/></filter>
+   </defs>
+   <g filter="url(#bl)">
+    <path d="M330 -60 C 120 150, 470 330, 250 560 C 120 700, 420 800, 620 760 L700 -80 Z" fill="url(#r1)"/>
+    <path d="M430 -60 C 250 190, 560 360, 360 600 C 250 730, 500 810, 700 770 L760 -80 Z" fill="url(#r2)"/>
+    <path d="M250 -60 C 90 120, 380 300, 170 520 C 60 640, 300 760, 470 740 L540 -80 Z" fill="url(#r3)" opacity=".7"/>
+   </g>
+  </svg>
   <span class="orb a"></span><span class="orb b"></span><span class="orb c"></span>
+  <span class="wm" aria-hidden="true">دليل</span>
   <div class="inner">
-   <span class="kick">✦ ${esc(d.kick)}</span>
-   <h1>${esc(d.h1)}</h1>
-   <p class="sub">${esc(d.sub)}</p>
-   <div class="sbox">
-    <span class="spark"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5 13.9 11.4 12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13z"/></svg></span>
-    <input id="q" autocomplete="off" maxlength="400" placeholder="${esc(d.ph)}">
-    <button class="gobtn" id="go"><span>${esc(d.ask)}</span></button>
+   <div class="herogrid">
+    <div>
+     <span class="kick">✦ ${esc(d.kick)}</span>
+     <h1>${esc(d.h1a)}<br><em>${esc(d.h1b)}</em></h1>
+     <p class="sub">${esc(d.sub)}</p>
+     <div class="sbox">
+      <span class="spark"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5 13.9 11.4 12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13z"/></svg></span>
+      <input id="q" autocomplete="off" maxlength="400" placeholder="${esc(d.ph)}">
+      <button class="gobtn" id="go"><span>${esc(d.ask)}</span></button>
+     </div>
+     <div class="shint"><span>${esc(d.hint)}</span><span id="cc">0/400</span></div>
+     <div class="chips" id="chips"></div>
+    </div>
+    <div class="prevwrap">
+     <div class="prev">
+      <div class="ph"><span class="spark" style="color:var(--g)"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5 13.9 11.4 12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2z"/></svg></span>
+        <span class="q" dir="auto">${esc(d.prevQ)}</span></div>
+      <div class="pb">
+       <span class="vb">✓ ${esc(d.verified)}</span>
+       <h4>Trade Name Reservation</h4>
+       <div class="ag">Ministry of Commerce · mc.gov.sa</div>
+       <div class="fl"><div class="fk">${esc(d.fields.description)}</div>
+        <div class="fv">Reserve a trade name electronically through the Saudi Business Center platform until the commercial registration is issued.</div></div>
+       <div class="fl"><div class="fk">${esc(d.fields.requirements)}</div>
+        <div class="fv">Applicant must be at least 18 years old, or represented by a legally authorised representative.</div></div>
+       <div class="fl"><div class="fk">${esc(d.captured)}</div>
+        <div class="fv" style="font-family:ui-monospace,monospace;font-size:11px">2026-10-03 · sha256 a71b8e49…</div></div>
+       <span class="lk">${esc(d.open)} ↗</span>
+      </div>
+     </div>
+     <div class="pbadge pb1"><div><b>910</b><span>${esc(d.stats[0][1])}</span></div></div>
+     <div class="pbadge pb2"><div><b>9,141</b><span>${esc(d.stats[2][1])}</span></div></div>
+    </div>
    </div>
-   <div class="shint"><span>${esc(d.hint)}</span><span id="cc">0/400</span></div>
-   <div class="chips" id="chips"></div>
    <div class="stats" id="stats"></div>
   </div>
   <svg class="arab" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
    <path d="M0 26 L0 17 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 L1200 26 Z" fill="#F6F9F7"/>
   </svg>
  </section>
- <div class="body"><div class="inner"><div id="out"></div></div></div>`;
+ <div class="strip"><div class="inner"><div class="striplbl">${esc(d.stripl)}</div></div><div class="run" id="run"></div></div>
+ <div class="body"><div class="inner"><div id="out"></div></div></div>
+ <div id="pitch">
+  <section class="band mint"><div class="inner">
+   <div class="eyebrow">${esc(d.secE)}</div>
+   <h2 class="bandh">${esc(d.secH)}</h2>
+   <p class="bandp">${esc(d.secP)}</p>
+   <div class="bento">
+    <div class="bx g4 soft rv"><h3>${esc(d.b1h)}</h3><p>${esc(d.b1p)}</p>
+     <div class="shot">
+      <div class="k">${esc(d.fields.steps)}</div>
+      <div class="mini"><span class="cnum" style="width:19px;height:19px;font-size:10px">1</span><span>Log in to the Saudi Business Center.</span></div>
+      <div class="mini"><span class="cnum" style="width:19px;height:19px;font-size:10px">2</span><span>Select Reserve a trade name.</span></div>
+      <div class="mini"><span class="cnum" style="width:19px;height:19px;font-size:10px">3</span><span>Enter the name and pay the fee.</span></div>
+     </div></div>
+    <div class="bx g2 ink rv" style="transition-delay:.06s"><h3>${esc(d.b2h)}</h3><p>${esc(d.b2p)}</p>
+     <div class="hashline">sha256 a71b8e49c2d0f4…<br>captured 2026-10-03</div></div>
+    <div class="bx g2 plain rv" style="transition-delay:.12s"><h3>${esc(d.b4h)}</h3><p>${esc(d.b4p)}</p></div>
+    <div class="bx g2 plain rv" style="transition-delay:.18s"><h3>${esc(d.b5h)}</h3><p>${esc(d.b5p)}</p></div>
+    <div class="bx g2 deep rv" style="transition-delay:.24s"><h3>${esc(d.b3h)}</h3><p>${esc(d.b3p)}</p>
+     <div style="margin-top:auto;padding-top:14px;display:flex;gap:9px;font-size:19px">
+      <span style="opacity:.95">دليل</span><span style="opacity:.45">·</span><span style="opacity:.95">Dalil</span></div></div>
+   </div>
+  </div></section>
+  <section class="band dark"><div class="inner" style="text-align:center">
+   <div class="eyebrow">${esc(d.ctaH)}</div>
+   <h2 class="bandh" style="margin:0 auto 10px">${esc(d.ctaP)}</h2>
+   <button class="cta" id="cta2">${esc(d.ctaB)} →</button>
+  </div></section>
+ </div>`;
  $('chips').innerHTML=d.chips.map(c=>`<button class="chip">${esc(c)}</button>`).join('');
  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;ask(b.textContent)});
  $('stats').innerHTML=d.stats.map(([n,l])=>`<div class="st"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
@@ -628,6 +811,12 @@ function paintAsk(){
  $('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask($('q').value)});
  $('q').addEventListener('input',e=>$('cc').textContent=e.target.value.length+'/400');
  typePlaceholder($('q'),d.chips);
+ loadAgencies().then(()=>{
+  const items=(AGENCIES||[]).map(a=>`<span class="it"><i style="background:${agColor(a.code)}"></i>${esc(a.name_en||a.code)} <span style="opacity:.55">${esc(a.domain||'')}</span></span>`).join('');
+  if($('run')) $('run').innerHTML=items+items;
+ });
+ const c2=$('cta2'); if(c2) c2.onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('q')&&$('q').focus(),500)};
+ reveal($('pitch'));
  if(LANG==='en'){
   $('stats').querySelectorAll('.st b').forEach(b=>{
    const n=parseInt(String(b.textContent).replace(/[^0-9]/g,''),10);
@@ -639,7 +828,7 @@ function paintAsk(){
 async function ask(question){
  question=(question||'').trim(); if(!question) return;
  if(PAGE!=='ask'){go('ask')}
- LASTQ=question; RECLANG=null;
+ LASTQ=question; RECLANG=null; $('pitch')&&$('pitch').classList.add('hide');
  const key=LANG+'::'+question.toLowerCase();
  if(CACHE[key]){LAST=CACHE[key];render(LAST);scrollOut();return}
  $('go')&&($('go').disabled=true);
@@ -775,7 +964,7 @@ function render(j){
    parts.push((j.sources||[]).map(s=>`[${s.citation}] ${s.title} — ${s.official_url||''}`).join('\n'));
    navigator.clipboard&&navigator.clipboard.writeText(parts.join('\n\n'));
    cp.textContent=t().copied; setTimeout(()=>cp.textContent=t().copy,1600)};
- const nq=$('nq'); if(nq) nq.onclick=()=>{LAST=null;LASTQ='';$('out').innerHTML='';$('q').value='';$('cc').textContent='0/400';window.scrollTo({top:0,behavior:'smooth'})};
+ const nq=$('nq'); if(nq) nq.onclick=()=>{LAST=null;LASTQ='';$('out').innerHTML='';$('pitch')&&$('pitch').classList.remove('hide');$('q').value='';$('cc').textContent='0/400';window.scrollTo({top:0,behavior:'smooth'})};
 }
 function srcMini(s){
  return `<div class="srcmini"><div class="n">[${esc(s.citation||'·')}]</div>
