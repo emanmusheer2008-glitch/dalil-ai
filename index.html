@@ -475,20 +475,22 @@ const svgI=k=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" strok
 /* ---------- motion helpers ---------- */
 let TYPER=null;
 function typePlaceholder(el,list){
- clearTimeout(TYPER); if(!el) return;
- let i=0,c=0,del=false,paused=false;
+ clearTimeout(TYPER); if(!el||!list||!list.length) return;
+ let i=0,c=list[0].length,del=true,paused=false;
+ el.placeholder=list[0];
  el.addEventListener('focus',()=>{paused=true;clearTimeout(TYPER);el.placeholder=list[0]},{once:true});
  const tick=()=>{
   if(paused) return;
   const full=list[i%list.length];
   c += del?-1:1;
-  el.placeholder=full.slice(0,c)+(c<full.length&&!del?'│':'');
-  let wait = del?26:58;
-  if(!del&&c>=full.length){del=true;wait=2100}
-  if(del&&c<=0){del=false;i++;wait=320}
+  if(c<1){ i++; c=1; del=false; }
+  const nxt=list[i%list.length];
+  el.placeholder=nxt.slice(0,Math.max(1,c))+(c<nxt.length&&!del?'│':'');
+  let wait = del?22:55;
+  if(!del&&c>=nxt.length){del=true;wait=2400}
   TYPER=setTimeout(tick,wait);
  };
- TYPER=setTimeout(tick,900);
+ TYPER=setTimeout(tick,2600);
 }
 function countUp(el,target,ms){
  const t0=performance.now();
@@ -557,7 +559,7 @@ function paintAsk(){
    <div class="stats" id="stats"></div>
   </div>
   <svg class="arab" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
-   <path d="M0 26 V14 Q25 2 50 14 T100 14 T150 14 T200 14 T250 14 T300 14 T350 14 T400 14 T450 14 T500 14 T550 14 T600 14 T650 14 T700 14 T750 14 T800 14 T850 14 T900 14 T950 14 T1000 14 T1050 14 T1100 14 T1150 14 T1200 14 V26 Z" fill="#F6F9F7"/>
+   <path d="M0 26 L0 17 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 q30 -11 60 0 L1200 26 Z" fill="#F6F9F7"/>
   </svg>
  </section>
  <div class="body"><div class="inner"><div id="out"></div></div></div>`;
