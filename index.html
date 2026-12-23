@@ -296,6 +296,49 @@ html[dir=rtl] .vsh{letter-spacing:0;text-transform:none;font-size:13.5px}
 .bn b{display:block;font-size:27px;color:var(--g2);font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .bn span{font-size:13px;color:var(--mute);display:block;margin-top:3px}
 
+/* scroll progress */
+#sp{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
+ background:linear-gradient(90deg,#2FA86C,#6FD3A3);box-shadow:0 0 10px rgba(47,168,108,.6);transition:width .12s linear}
+
+/* search stages */
+.stages{display:grid;gap:9px;margin-bottom:14px}
+.srow{display:flex;align-items:center;gap:11px;font-size:13.8px;color:var(--mute);
+ background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 15px;position:relative;overflow:hidden}
+.srow .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none;transition:.3s}
+.srow.act{color:var(--ink);border-color:var(--gline)}
+.srow.act .dot{background:var(--g);box-shadow:0 0 0 4px rgba(27,131,84,.14)}
+.srow.act::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(27,131,84,.07),transparent);
+ animation:swipe 1.5s ease-in-out infinite}
+@keyframes swipe{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.srow .tag{margin-inline-start:auto;font-size:11px;color:var(--mute);opacity:.75}
+
+/* answer reveal */
+.rvl{opacity:0;animation:rvl .5s cubic-bezier(.22,.8,.3,1) forwards}
+@keyframes rvl{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* rings */
+.ringrow{display:flex;align-items:center;gap:16px;margin-top:13px}
+.ring{position:relative;width:62px;height:62px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.ring .bgc{stroke:#EEF1F0}
+.ring .fg{stroke:var(--g);stroke-dasharray:160;stroke-dashoffset:160;transition:stroke-dashoffset 1.1s cubic-bezier(.22,.8,.3,1)}
+.ring .fg.ar{stroke:#5EBE8E}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink);font-weight:600}
+.ringl{font-size:11.5px;color:var(--mute);text-align:center;margin-top:3px}
+
+/* monogram */
+.mono{width:40px;height:40px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;
+ color:#fff;font-weight:600;font-size:14px;letter-spacing:.5px;box-shadow:0 3px 10px rgba(10,53,34,.18)}
+.ahead{display:flex;gap:13px;align-items:flex-start}
+
+/* flow diagram */
+.flow{width:100%;height:92px;margin:2px 0 18px}
+.flow .ln{stroke:var(--gline);stroke-width:2;fill:none}
+.flow .nd{fill:#fff;stroke:var(--g);stroke-width:2}
+.flow .lbl{font-size:10.5px;fill:var(--mute);font-family:var(--sans)}
+.flow .pk{fill:var(--g)}
+
 footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size:13px;color:var(--mute)}
 .discl{font-size:12px;color:#9AA2AD;margin-top:12px;line-height:1.6;max-width:92ch}
 
@@ -314,6 +357,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
 </style>
 </head>
 <body>
+<div id="sp"></div>
 <div class="shell">
 
 <aside>
@@ -367,6 +411,7 @@ const T={en:{
  chips:["How do I renew my driving licence?","I lost my passport what do I do","How can I check traffic violations?","How do I reserve a trade name?","What do I need to issue a commercial registration?"],
  stats:[['910','official records'],['11','government sources'],['9,141','evidence passages'],['Oct 2026','captured']],
  thinking:'Searching the official records…',
+ stg:[['Retrieving','910 records'],['Ranking by intent','action-aware'],['Grounding','cited evidence only'],['Validating','citations and numbers']],
  lead:'Matched service',summary:'Plain-language summary',record:'The official record',
  evid:'Evidence behind this answer',verif:'Verification',sources:'Official sources',
  fups:'Ask a follow-up',unv:'Dalil could not verify',newq:'New question',copy:'Copy answer',copied:'Copied',
@@ -420,6 +465,7 @@ const T={en:{
  chips:["كيف أجدد رخصة القيادة؟","ابي احجز اسم تجاري","كيف أستعلم عن المخالفات المرورية؟","ضاع جواز سفري وش أسوي؟","وش المطلوب لإصدار سجل تجاري؟"],
  stats:[['٩١٠','سجل رسمي'],['١١','جهة حكومية'],['٩٬١٤١','مقطع إثبات'],['أكتوبر ٢٠٢٦','تاريخ الالتقاط']],
  thinking:'جارٍ البحث في السجلات الرسمية…',
+ stg:[['الاسترجاع','٩١٠ سجلات'],['الترتيب حسب القصد','واعٍ بالفعل'],['التأريض','أدلة مستشهد بها فقط'],['التحقق','الاستشهادات والأرقام']],
  lead:'الخدمة المطابقة',summary:'ملخّص مبسّط',record:'السجل الرسمي',
  evid:'الأدلة خلف هذه الإجابة',verif:'التحقق',sources:'المصادر الرسمية',
  fups:'اسأل سؤال متابعة',unv:'ما لم يتمكن دليل من التحقق منه',newq:'سؤال جديد',copy:'نسخ الإجابة',copied:'تم النسخ',
@@ -508,6 +554,18 @@ function reveal(root){
  (root||document).querySelectorAll('.rv:not(.in)').forEach(e=>RVO.observe(e));
 }
 
+const AGC=['#1B8354','#17795F','#2A7D6B','#1F6E52','#2E8B5A','#15704A','#28795C','#1D8268','#237A4E','#1A6B55','#2B8363'];
+function agColor(code){let h=0;for(const ch of String(code||'')) h=(h*31+ch.charCodeAt(0))>>>0; return AGC[h%AGC.length]}
+function initials(a){
+ const n=(a.name_en||a.code||'').replace(/Ministry of /i,'').replace(/Saudi /i,'').trim();
+ const w=n.split(/[\s–-]+/).filter(Boolean);
+ return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase();
+}
+window.addEventListener('scroll',()=>{
+ const h=document.documentElement.scrollHeight-window.innerHeight;
+ document.getElementById('sp').style.width=(h>0?(window.scrollY/h)*100:0)+'%';
+},{passive:true});
+
 /* ---------- chrome ---------- */
 function chrome(){
  const d=t(); const keys=['ask','services','sources','how','why'];
@@ -585,9 +643,16 @@ async function ask(question){
  const key=LANG+'::'+question.toLowerCase();
  if(CACHE[key]){LAST=CACHE[key];render(LAST);scrollOut();return}
  $('go')&&($('go').disabled=true);
- $('out').innerHTML=`<div class="think"><span class="spin"></span>${esc(t().thinking)}</div>
+ const dd=t();
+ $('out').innerHTML=`<div class="think"><span class="spin"></span>${esc(dd.thinking)}</div>
+  <div class="stages" id="stg">${dd.stg.map(([a,b],i)=>`<div class="srow" data-s="${i}"><span class="dot"></span><span>${esc(a)}</span><span class="tag">${esc(b)}</span></div>`).join('')}</div>
   <div class="card pad"><div class="sk" style="width:34%"></div><div class="sk" style="width:90%;height:21px"></div>
   <div class="sk" style="width:74%"></div><div class="sk" style="width:82%"></div></div>`;
+ clearInterval(window.__sg); let sgi=0;
+ const rows=()=>document.querySelectorAll('#stg .srow');
+ const bump=()=>{const r=rows(); if(!r.length){clearInterval(window.__sg);return}
+   r.forEach((x,k)=>x.classList.toggle('act',k===sgi%r.length)); sgi++};
+ bump(); window.__sg=setInterval(bump,1200);
  scrollOut();
  try{
   const r=await fetch(API+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -601,7 +666,7 @@ async function ask(question){
   $('out').innerHTML=`<div class="card pad"><div class="note warn">${esc(t().err)}</div>
    <button class="ghostbtn" style="margin-top:12px" id="rt">${esc(t().retry)}</button></div>`;
   $('rt').onclick=()=>ask(question);
- }finally{ $('go')&&($('go').disabled=false) }
+ }finally{ clearInterval(window.__sg); $('go')&&($('go').disabled=false) }
 }
 function scrollOut(){const o=$('out'); if(o) window.scrollTo({top:o.getBoundingClientRect().top+window.scrollY-24,behavior:'smooth'})}
 
@@ -653,7 +718,9 @@ function render(j){
 
  L+=`<div class="card pad sect rise" style="animation-delay:.03s">`;
  if(j.lead) L+=`<div class="lead" dir="auto">${esc(j.lead)}</div>`;
- if(j.answer) L+=`<div class="ansttl">✦ ${esc(d.summary)}</div><p class="answer" dir="auto">${esc(j.answer)}</p>`;
+ if(j.answer) L+=`<div class="ansttl">✦ ${esc(d.summary)}</div><p class="answer" dir="auto">`
+   +esc(j.answer).split(' ').map((w,i)=>`<span class="rvl" style="animation-delay:${Math.min(i*22,900)}ms">${w} </span>`).join('')
+   +`</p>`;
  for(const s of (j.sections||[])){
   const pts=(s.points||[]).map(p=>`<li>${esc(p.text)}${p.citation?` <sup>[${p.citation}]</sup>`:''}</li>`).join('');
   L+=`<div class="secblk"><div class="seck">${esc(s.title||s.key)}</div><ul class="pts" dir="auto">${pts}</ul></div>`;
@@ -797,24 +864,45 @@ async function paintSources(){
  await loadAgencies();
  $('agout').innerHTML=`<div class="agrid">`+(AGENCIES||[]).map((a,i)=>{
   const tot=a.services||1;
+  const pe=Math.round(100*(a.services_with_english||0)/tot), pa=Math.round(100*(a.services_with_arabic||0)/tot);
   return `<div class="acard rv" style="transition-delay:${(i*.045).toFixed(2)}s">
-   <div class="n" dir="auto">${esc(a.name_en||a.code)}</div>
-   <div class="ar" dir="auto">${esc(a.name_ar||'')}</div>
+   <div class="ahead"><div class="mono" style="background:${agColor(a.code)}">${esc(initials(a))}</div>
+    <div><div class="n" dir="auto">${esc(a.name_en||a.code)}</div>
+     <div class="ar" dir="auto">${esc(a.name_ar||'')}</div></div></div>
    <div class="dm">${esc(a.domain||'')}</div>
    <div class="cnt"><b>${a.services}</b><span>${esc(d.results)}</span></div>
-   <div class="bars"><div class="railttl" style="margin:9px 0 7px">${esc(d.coverage)}</div>
-    <div class="barrow"><span class="lb">EN</span><span class="bar"><i data-w="${Math.round(100*(a.services_with_english||0)/tot)}"></i></span><span>${a.services_with_english||0}</span></div>
-    <div class="barrow"><span class="lb">AR</span><span class="bar"><i class="ar" data-w="${Math.round(100*(a.services_with_arabic||0)/tot)}"></i></span><span>${a.services_with_arabic||0}</span></div>
+   <div class="railttl" style="margin:12px 0 2px">${esc(d.coverage)}</div>
+   <div class="ringrow">
+    ${[['EN',pe,a.services_with_english||0,''],['AR',pa,a.services_with_arabic||0,'ar']].map(([lb,p,n,cls])=>`
+     <div><div class="ring"><svg width="62" height="62" viewBox="0 0 62 62">
+      <circle class="bgc" cx="31" cy="31" r="25.5"/>
+      <circle class="fg ${cls}" cx="31" cy="31" r="25.5" data-p="${p}"/></svg><b>${p}%</b></div>
+      <div class="ringl">${lb} · ${n}</div></div>`).join('')}
    </div></div>`}).join('')+`</div>`;
  reveal($('agout'));
- setTimeout(()=>document.querySelectorAll('#agout .bar i').forEach(b=>b.style.width=b.dataset.w+'%'),260);
+ setTimeout(()=>document.querySelectorAll('#agout .ring .fg').forEach(c=>{
+   const C=2*Math.PI*25.5; c.style.strokeDasharray=C;
+   c.style.strokeDashoffset=C*(1-(+c.dataset.p)/100)}),280);
 }
 
 /* ---------- how ---------- */
 function paintHow(){
  const d=t();
+ const N=d.how.length, W=1000, cx=i=>70+i*((W-140)/(N-1));
+ const flow=`<svg class="flow" viewBox="0 0 ${W} 92" preserveAspectRatio="xMidYMid meet">
+   <line class="ln" x1="${cx(0)}" y1="38" x2="${cx(N-1)}" y2="38"/>
+   ${d.how.map((s,i)=>`<g><circle class="nd" cx="${cx(i)}" cy="38" r="13"/>
+     <text class="pk" x="${cx(i)}" y="42" text-anchor="middle" font-size="11" font-weight="600">${i+1}</text>
+     <text class="lbl" x="${cx(i)}" y="68" text-anchor="middle">${esc(s[0])}</text></g>`).join('')}
+   <circle r="4.5" fill="#1B8354"><animateMotion dur="5s" repeatCount="indefinite"
+     path="M${cx(0)} 38 L${cx(N-1)} 38"/>
+     <animate attributeName="opacity" values="0;1;1;0" dur="5s" repeatCount="indefinite"/></circle>
+   <circle r="3" fill="#6FD3A3"><animateMotion dur="5s" begin="1.6s" repeatCount="indefinite"
+     path="M${cx(0)} 38 L${cx(N-1)} 38"/>
+     <animate attributeName="opacity" values="0;1;1;0" dur="5s" begin="1.6s" repeatCount="indefinite"/></circle>
+  </svg>`;
  $('p-how').innerHTML=`<div class="phead"><div class="inner"><h1>${esc(d.howH)}</h1><p>${esc(d.howP)}</p></div></div>
-  <div class="body"><div class="inner"><div class="pipe">`
+  <div class="body"><div class="inner">${flow}<div class="pipe">`
   +d.how.map(([h,p,tech],i)=>`<div class="stage rv" style="transition-delay:${(i*.07).toFixed(2)}s" data-i="${i}">
      <div class="num">${String(i+1).padStart(2,'0')}</div>
      <h3>${esc(h)}</h3><p>${esc(p)}</p>
@@ -839,7 +927,6 @@ function paintWhy(){
      ${d.usL.map(x=>`<li><span class="ic yes">✓</span><span>${esc(x)}</span></li>`).join('')}</ul></div>
    </div>
    <div class="bignum sect">${d.whyNums.map(([n,l],i)=>`<div class="bn rv" style="transition-delay:${(i*.07).toFixed(2)}s"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>
-   <div class="card pad rv" style="transition-delay:.22s"><div class="note">${esc(d.closing)}</div></div>
   </div></div>`;
  reveal($('p-why'));
  if(LANG==='en') $('p-why').querySelectorAll('.bn b').forEach(b=>{
