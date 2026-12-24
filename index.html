@@ -1142,7 +1142,7 @@ async function paintReviews(){
 /* ---------- feedback capture ----------
    Privacy: the user's question text is NEVER sent. Only the matched service id,
    the engine's own response metadata, and any note the user chose to type. */
-const FEEDBACK_URL='';   // <- paste the collection endpoint here
+const FEEDBACK_URL='https://script.google.com/macros/s/AKfycbxMNzpzFeIy80rTVAv0xkkPRtwDIf0-c-1IvorRj3NmBTyP0amcKF4j7zrWgombeNCuTw/exec';   // <- paste the collection endpoint here
 function sendFeedback(j, verdict, note){
   const s=(j.sources&&j.sources[0])||{};
   const payload={
