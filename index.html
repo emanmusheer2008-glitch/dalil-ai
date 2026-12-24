@@ -537,7 +537,7 @@ const T={en:{
  rvP:'Every answer on Dalil carries a one-tap rating. These are the totals, and the written notes people chose to leave. No names are collected and the questions themselves are never stored.',
  rvYes:'said it answered them',rvPartly:'said partly',rvNo:'said no',rvTotal:'ratings so far',
  rvNotes:'What they wrote',
- rvEmpty:'No ratings yet. Ask a question and rate the answer to be the first.',
+ rvEmpty:'<b>No ratings yet.</b> Every answer here carries a one-tap rating, and whatever comes back is published on this page as it is, good or bad. Ask a real question, rate the answer honestly, and you will be the first on it.',
  rvOff:'Ratings are collected but the public feed is not connected yet.',
  rvOn:'<b>__N__ people</b> found Dalil helpful · ',rvSee:'see all ratings',
  rvAgo:['just now','__N__ min ago','__N__ h ago','__N__ d ago'],
@@ -622,7 +622,7 @@ const T={en:{
  rvP:'كل إجابة في دليل تحمل تقييماً بنقرة واحدة. هذه هي الإجماليات، والملاحظات التي اختار الناس كتابتها. لا تُجمع أي أسماء، ولا تُحفظ الأسئلة نفسها أبداً.',
  rvYes:'قالوا إنها أجابتهم',rvPartly:'قالوا جزئياً',rvNo:'قالوا لا',rvTotal:'تقييماً حتى الآن',
  rvNotes:'ما كتبوه',
- rvEmpty:'لا توجد تقييمات بعد. اسأل سؤالاً وقيّم الإجابة لتكون الأول.',
+ rvEmpty:'<b>لا توجد تقييمات بعد.</b> كل إجابة هنا تحمل تقييماً بنقرة واحدة، وما يصل يُنشر على هذه الصفحة كما هو، جيداً كان أم سيئاً. اسأل سؤالاً حقيقياً وقيّم الإجابة بصدق، وستكون الأول.',
  rvOff:'التقييمات تُجمع لكن العرض العام غير موصول بعد.',
  rvOn:'<b>__N__ شخصاً</b> وجدوا دليل مفيداً · ',rvSee:'عرض كل التقييمات',
  rvAgo:['الآن','قبل __N__ دقيقة','قبل __N__ ساعة','قبل __N__ يوم'],
@@ -922,10 +922,16 @@ async function ask(question){
  bump(); window.__sg=setInterval(bump,1200);
  scrollOut();
  try{
-  const r=await fetch(API+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},
+  const hit=async()=>{const r=await fetch(API+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({question,language:LANG})});
-  if(!r.ok) throw new Error('HTTP '+r.status);
-  const j=await r.json();
+   if(!r.ok) throw new Error('HTTP '+r.status); return r.json()};
+  let j=await hit();
+  /* http_503 is Gemini reporting the model overloaded: transient, clears on retry.
+     rate_limited is a real quota ceiling and is NOT retried. */
+  for(let a=0; a<2 && j && j.ai_fallback_reason==='http_503'; a++){
+    await new Promise(s=>setTimeout(s,900+a*700));
+    try{const k=await hit(); if(k) j=k;}catch(e){break}
+  }
   await Promise.all((j.sources||[]).slice(0,3).map(async s=>{ if(SVC[s.service_id])return;
     try{const x=await fetch(API+'/services/'+encodeURIComponent(s.service_id)); if(x.ok) SVC[s.service_id]=await x.json()}catch(e){} }));
   CACHE[key]=j; LAST=j; render(j);
@@ -1113,7 +1119,7 @@ async function paintReviews(){
  if(!FEEDBACK_URL){ el.innerHTML=`<div class="rvempty">${esc(d.rvOff)}</div>`; return }
  if(!data){ el.innerHTML=`<div class="rvempty">${esc(d.err)}</div>`; return }
  const c=data.counts||{}, y=+c.yes||0, p=+c.partly||0, n=+c.no||0, tot=y+p+n;
- if(!tot){ el.innerHTML=`<div class="rvempty">${esc(d.rvEmpty)}</div>`; return }
+ if(!tot){ el.innerHTML=`<div class="rvempty">${d.rvEmpty}</div>`; return }
  const pc=v=>tot?Math.round(100*v/tot):0;
  let h=`<div class="rvstat">
    <div class="rvs y rv"><b>${y}</b><span>${esc(d.rvYes)}</span></div>
