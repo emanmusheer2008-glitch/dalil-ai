@@ -401,6 +401,30 @@ html[dir=rtl] .eyebrow{letter-spacing:0;text-transform:none;font-size:13px}
 .fbpriv{font-size:11.5px;color:var(--mute);margin-top:10px;line-height:1.6}
 .fbdone{display:flex;align-items:center;gap:9px;color:var(--g2);font-weight:600;font-size:14.5px}
 
+/* reviews */
+.rvstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:22px}
+.rvs{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--sh)}
+.rvs b{display:block;font-size:30px;font-weight:600;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+.rvs.y b{color:var(--g)} .rvs.p b{color:var(--amber)} .rvs.n b{color:var(--mute)} .rvs.t b{color:var(--ink)}
+.rvs span{font-size:12.5px;color:var(--mute);display:block;margin-top:5px}
+.rvbar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:#EEF1F0;margin-bottom:22px}
+.rvbar i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.22,.8,.3,1)}
+.rvbar i.y{background:var(--g)} .rvbar i.p{background:#D9A520} .rvbar i.n{background:#C9CFCC}
+.rvlist{display:grid;gap:12px}
+.rvc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 20px;box-shadow:var(--sh)}
+.rvc .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.rvtag{font-size:11px;font-weight:600;border-radius:999px;padding:3px 10px}
+.rvtag.y{background:var(--pale);color:var(--g2);border:1px solid var(--gline)}
+.rvtag.p{background:var(--abg);color:var(--amber);border:1px solid var(--aline)}
+.rvtag.n{background:#F3F4F6;color:var(--mute);border:1px solid var(--line)}
+.rvc .svc{font-size:12.5px;color:var(--mute)}
+.rvc .when{margin-inline-start:auto;font-size:11.5px;color:#9AA2AD}
+.rvc .txt{font-size:14.5px;color:var(--body);line-height:1.6}
+.rvempty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mute);font-size:14.5px}
+.fbsum{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.fbsum b{color:var(--ink)}
+.fbsum a{cursor:pointer;text-decoration:underline}
+
 /* scroll progress */
 #sp{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
  background:linear-gradient(90deg,#2FA86C,#6FD3A3);box-shadow:0 0 10px rgba(47,168,108,.6);transition:width .12s linear}
@@ -488,6 +512,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
  <div id="p-sources" class="page hide"></div>
  <div id="p-how" class="page hide"></div>
  <div id="p-why" class="page hide"></div>
+ <div id="p-reviews" class="page hide"></div>
  <footer><div class="inner">
    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between">
     <div><b style="color:var(--ink)">Dalil · دليل</b> <span id="ftag"></span></div>
@@ -507,7 +532,15 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 
 const T={en:{
  dir:'ltr',tag:'Public-service guidance',ask:'Ask',
- nav:['Ask Dalil','Services','Sources','How it works','Why Dalil'],
+ nav:['Ask Dalil','Services','Sources','How it works','Why Dalil','Reviews'],
+ rvH:'What people found',
+ rvP:'Every answer on Dalil carries a one-tap rating. These are the totals, and the written notes people chose to leave. No names are collected and the questions themselves are never stored.',
+ rvYes:'said it answered them',rvPartly:'said partly',rvNo:'said no',rvTotal:'ratings so far',
+ rvNotes:'What they wrote',
+ rvEmpty:'No ratings yet. Ask a question and rate the answer to be the first.',
+ rvOff:'Ratings are collected but the public feed is not connected yet.',
+ rvOn:'<b>__N__ people</b> found Dalil helpful · ',rvSee:'see all ratings',
+ rvAgo:['just now','__N__ min ago','__N__ h ago','__N__ d ago'],
  kick:'910 official records · 11 government sources',
  h1:'Saudi public services, answered from the official source.',
  sub:"Ask in Arabic or English, however you'd say it. Every answer is built from official service records, shows the agency's own words, and links back to the page it came from.",
@@ -584,7 +617,15 @@ const T={en:{
  engOk:'Engine ready',engOff:'Engine unreachable',loading:'Loading…'
 },ar:{
  dir:'rtl',tag:'دليل الخدمات العامة',ask:'اسأل',
- nav:['اسأل دليل','الخدمات','المصادر','كيف يعمل','لماذا دليل'],
+ nav:['اسأل دليل','الخدمات','المصادر','كيف يعمل','لماذا دليل','التقييمات'],
+ rvH:'ما وجده الناس',
+ rvP:'كل إجابة في دليل تحمل تقييماً بنقرة واحدة. هذه هي الإجماليات، والملاحظات التي اختار الناس كتابتها. لا تُجمع أي أسماء، ولا تُحفظ الأسئلة نفسها أبداً.',
+ rvYes:'قالوا إنها أجابتهم',rvPartly:'قالوا جزئياً',rvNo:'قالوا لا',rvTotal:'تقييماً حتى الآن',
+ rvNotes:'ما كتبوه',
+ rvEmpty:'لا توجد تقييمات بعد. اسأل سؤالاً وقيّم الإجابة لتكون الأول.',
+ rvOff:'التقييمات تُجمع لكن العرض العام غير موصول بعد.',
+ rvOn:'<b>__N__ شخصاً</b> وجدوا دليل مفيداً · ',rvSee:'عرض كل التقييمات',
+ rvAgo:['الآن','قبل __N__ دقيقة','قبل __N__ ساعة','قبل __N__ يوم'],
  kick:'٩١٠ سجلات رسمية · ١١ جهة حكومية',
  h1:'الخدمات العامة السعودية، بإجابة من المصدر الرسمي.',
  sub:'اسأل بالعربية أو بالإنجليزية وبأي صيغة تريد. كل إجابة مبنية على سجلات الخدمات الرسمية، وتعرض كلام الجهة نفسها، وتعيدك إلى الصفحة التي جاءت منها.',
@@ -666,7 +707,8 @@ const ICONS={ask:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-3.3A8.4 8.4 0 1
  services:'<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
  sources:'<path d="M4 19.5V5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2z"/><path d="M9 7h7M9 11h7"/>',
  how:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
- why:'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'};
+ why:'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>',
+ reviews:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-3.3A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11h7M8.5 14.5h4"/>'};
 const svgI=k=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
 
 /* ---------- motion helpers ---------- */
@@ -719,7 +761,7 @@ window.addEventListener('scroll',()=>{
 
 /* ---------- chrome ---------- */
 function chrome(){
- const d=t(); const keys=['ask','services','sources','how','why'];
+ const d=t(); const keys=['ask','services','sources','how','why','reviews'];
  document.documentElement.lang=LANG; document.documentElement.dir=d.dir;
  $('tagl').textContent=d.tag; $('ftag').textContent=d.ftag; $('discl').textContent=d.discl;
  $('footnote').textContent = LANG==='en'?'Independent research prototype':'نموذج بحثي مستقل';
@@ -734,7 +776,7 @@ function chrome(){
 }
 function mark(){$('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===PAGE))}
 function go(k){
- PAGE=k; ['ask','services','sources','how','why'].forEach(x=>{
+ PAGE=k; ['ask','services','sources','how','why','reviews'].forEach(x=>{
   const el=$('p-'+x); el.classList.toggle('hide',x!==k);
   if(x===k){el.classList.remove('page');void el.offsetWidth;el.classList.add('page')}});
  mark(); window.scrollTo({top:0,behavior:'smooth'});
@@ -742,6 +784,7 @@ function go(k){
  if(k==='sources')   paintSources();
  if(k==='how')       paintHow();
  if(k==='why')       paintWhy();
+ if(k==='reviews')   paintReviews();
 }
 
 /* ---------- ask page ---------- */
@@ -987,6 +1030,7 @@ function render(j){
      <button class="gobtn" id="fbsend" style="margin-top:10px;padding:9px 20px;font-size:14px">${esc(d.fbSend)}</button>
    </div>
    <div class="fbpriv">${esc(d.fbPriv)}</div>
+   <div class="fbsum hide" id="fbsum"></div>
  </div>`;
 
  R=`<div class="rail">
@@ -1013,6 +1057,14 @@ function render(j){
    parts.push((j.sources||[]).map(s=>`[${s.citation}] ${s.title} — ${s.official_url||''}`).join('\n'));
    navigator.clipboard&&navigator.clipboard.writeText(parts.join('\n\n'));
    cp.textContent=t().copied; setTimeout(()=>cp.textContent=t().copy,1600)};
+ if(FEEDBACK_URL) loadReviews().then(data=>{
+   const s=$('fbsum'); if(!s||!data) return;
+   const c=data.counts||{}, y=+c.yes||0, tt=y+(+c.partly||0)+(+c.no||0);
+   if(!tt) return;
+   s.classList.remove('hide');
+   s.innerHTML=t().rvOn.replace('__N__',y)+`<a id="fbsee">${esc(t().rvSee)}</a>`;
+   const a=$('fbsee'); if(a) a.onclick=()=>go('reviews');
+ });
  let FBV=null;
  document.querySelectorAll('#fbbox .fbb').forEach(b=>b.onclick=()=>{
    FBV=b.dataset.v;
@@ -1021,6 +1073,7 @@ function render(j){
  });
  const fs=$('fbsend'); if(fs) fs.onclick=()=>{
    sendFeedback(j, FBV, ($('fbnote')&&$('fbnote').value||'').slice(0,500));
+   setTimeout(()=>loadReviews(true),1200);
    $('fbbox').innerHTML=`<div class="fbdone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>${esc(t().fbDone)}</div>`;
  };
  const nq=$('nq'); if(nq) nq.onclick=()=>{LAST=null;LASTQ='';$('out').innerHTML='';$('pitch')&&$('pitch').classList.remove('hide');$('q').value='';$('cc').textContent='0/400';window.scrollTo({top:0,behavior:'smooth'})};
@@ -1029,6 +1082,61 @@ function srcMini(s){
  return `<div class="srcmini"><div class="n">[${esc(s.citation||'·')}]</div>
   <div class="t" dir="auto">${esc(s.title||'')}</div><div class="a" dir="auto">${esc(s.agency||'')}</div>
   ${s.official_url?`<a href="${esc(s.official_url)}" target="_blank" rel="noopener">${esc(t().open)} ↗</a>`:''}</div>`;
+}
+
+/* ---------- public reviews ---------- */
+let RV=null, RVLOADED=false;
+async function loadReviews(force){
+ if(!FEEDBACK_URL) return null;
+ if(RV && !force) return RV;
+ try{
+  const r=await fetch(FEEDBACK_URL+'?v=1&t='+Date.now());
+  if(!r.ok) throw 0;
+  RV=await r.json(); RVLOADED=true; return RV;
+ }catch(e){ RVLOADED=true; return null }
+}
+function ago(ts){
+ const d=t().rvAgo, ms=Date.now()-new Date(ts).getTime();
+ if(isNaN(ms)) return '';
+ const m=Math.floor(ms/60000);
+ if(m<2) return d[0];
+ if(m<60) return d[1].replace('__N__',m);
+ const h=Math.floor(m/60); if(h<24) return d[2].replace('__N__',h);
+ return d[3].replace('__N__',Math.floor(h/24));
+}
+async function paintReviews(){
+ const d=t();
+ $('p-reviews').innerHTML=`<div class="phead"><div class="inner"><h1>${esc(d.rvH)}</h1><p>${esc(d.rvP)}</p></div></div>
+  <div class="body"><div class="inner"><div id="rvout"><div class="card pad"><div class="sk" style="width:36%"></div><div class="sk" style="width:78%"></div></div></div></div></div>`;
+ const data=await loadReviews(true);
+ const el=$('rvout'); if(!el) return;
+ if(!FEEDBACK_URL){ el.innerHTML=`<div class="rvempty">${esc(d.rvOff)}</div>`; return }
+ if(!data){ el.innerHTML=`<div class="rvempty">${esc(d.err)}</div>`; return }
+ const c=data.counts||{}, y=+c.yes||0, p=+c.partly||0, n=+c.no||0, tot=y+p+n;
+ if(!tot){ el.innerHTML=`<div class="rvempty">${esc(d.rvEmpty)}</div>`; return }
+ const pc=v=>tot?Math.round(100*v/tot):0;
+ let h=`<div class="rvstat">
+   <div class="rvs y rv"><b>${y}</b><span>${esc(d.rvYes)}</span></div>
+   <div class="rvs p rv" style="transition-delay:.05s"><b>${p}</b><span>${esc(d.rvPartly)}</span></div>
+   <div class="rvs n rv" style="transition-delay:.1s"><b>${n}</b><span>${esc(d.rvNo)}</span></div>
+   <div class="rvs t rv" style="transition-delay:.15s"><b>${tot}</b><span>${esc(d.rvTotal)}</span></div>
+  </div>
+  <div class="rvbar"><i class="y" data-w="${pc(y)}"></i><i class="p" data-w="${pc(p)}"></i><i class="n" data-w="${pc(n)}"></i></div>`;
+ const rev=(data.reviews||[]).filter(r=>r && r.note);
+ if(rev.length){
+  h+=`<div class="railttl" style="margin-bottom:12px">${esc(d.rvNotes)}</div><div class="rvlist">`
+   +rev.map((r,i)=>{
+     const k=r.verdict==='yes'?'y':r.verdict==='partly'?'p':'n';
+     const lab=r.verdict==='yes'?d.fbYes:r.verdict==='partly'?d.fbPart:d.fbNo;
+     return `<div class="rvc rv" style="transition-delay:${(Math.min(i,10)*.04).toFixed(2)}s">
+      <div class="top"><span class="rvtag ${k}">${esc(lab)}</span>
+       ${r.service?`<span class="svc" dir="auto">${esc(r.service)}</span>`:''}
+       <span class="when">${esc(ago(r.ts))}</span></div>
+      <div class="txt" dir="auto">${esc(r.note)}</div></div>`}).join('')+`</div>`;
+ }
+ el.innerHTML=h;
+ reveal(el);
+ setTimeout(()=>el.querySelectorAll('.rvbar i').forEach(b=>b.style.width=b.dataset.w+'%'),200);
 }
 
 /* ---------- feedback capture ----------
