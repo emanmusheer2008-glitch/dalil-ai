@@ -386,6 +386,21 @@ html[dir=rtl] .eyebrow{letter-spacing:0;text-transform:none;font-size:13px}
  padding:13px 26px;font-size:15px;font-weight:600;cursor:pointer;transition:.16s;margin-top:4px}
 .cta:hover{background:#17a067;transform:translateY(-2px);box-shadow:0 10px 26px rgba(27,131,84,.4)}
 
+/* feedback */
+.fb{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--sh);padding:20px 24px}
+.fb h3{font-size:15.5px;margin-bottom:4px}
+.fb .sb{font-size:13px;color:var(--mute);margin:0 0 14px}
+.fbrow{display:flex;gap:9px;flex-wrap:wrap}
+.fbb{background:#fff;border:1px solid var(--line);color:var(--body);border-radius:10px;padding:9px 18px;
+ font-size:14px;cursor:pointer;transition:.15s}
+.fbb:hover{border-color:var(--gline);background:var(--pale);color:var(--g2);transform:translateY(-1px)}
+.fbb.on{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+.fbnote{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+ font:inherit;font-size:14px;outline:0;resize:vertical;min-height:62px}
+.fbnote:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(27,131,84,.12)}
+.fbpriv{font-size:11.5px;color:var(--mute);margin-top:10px;line-height:1.6}
+.fbdone{display:flex;align-items:center;gap:9px;color:var(--g2);font-weight:600;font-size:14.5px}
+
 /* scroll progress */
 #sp{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
  background:linear-gradient(90deg,#2FA86C,#6FD3A3);box-shadow:0 0 10px rgba(47,168,108,.6);transition:width .12s linear}
@@ -517,6 +532,12 @@ const T={en:{
  secE:'The difference',
  secP:'Fluency is easy. These four things are what a general assistant cannot give you about a government procedure.',
  ctaH:'Ask it something',ctaP:'Try a real question in Arabic or English.',ctaB:'Ask Dalil',
+ fbH:'Did this answer your question?',
+ fbS:'One click helps us measure where Dalil actually works.',
+ fbYes:'Yes',fbPart:'Partly',fbNo:'No',
+ fbNotePh:'Optional: what was missing or wrong?',
+ fbSend:'Send',fbDone:'Thank you, that is recorded.',
+ fbPriv:'We record which official service matched, whether it helped, and anything you choose to type here. Your question itself is never stored.',
  thinking:'Searching the official records…',
  stg:[['Retrieving','910 records'],['Ranking by intent','action-aware'],['Grounding','cited evidence only'],['Validating','citations and numbers']],
  lead:'Matched service',summary:'Plain-language summary',record:'The official record',
@@ -588,6 +609,12 @@ const T={en:{
  secE:'الفرق',
  secP:'الطلاقة سهلة. هذه الأمور الأربعة هي ما لا يستطيع مساعد عام أن يمنحك إياه في إجراء حكومي.',
  ctaH:'جرّب سؤالاً',ctaP:'اسأل سؤالاً حقيقياً بالعربية أو الإنجليزية.',ctaB:'اسأل دليل',
+ fbH:'هل أجابت هذه على سؤالك؟',
+ fbS:'نقرة واحدة تساعدنا على قياس أين يعمل دليل فعلاً.',
+ fbYes:'نعم',fbPart:'جزئياً',fbNo:'لا',
+ fbNotePh:'اختياري: ما الذي كان ناقصاً أو خاطئاً؟',
+ fbSend:'إرسال',fbDone:'شكراً لك، تم التسجيل.',
+ fbPriv:'نسجّل الخدمة الرسمية المطابقة، وما إذا كانت قد ساعدت، وأي شيء تختار كتابته هنا. أما سؤالك نفسه فلا يُحفظ أبداً.',
  thinking:'جارٍ البحث في السجلات الرسمية…',
  stg:[['الاسترجاع','٩١٠ سجلات'],['الترتيب حسب القصد','واعٍ بالفعل'],['التأريض','أدلة مستشهد بها فقط'],['التحقق','الاستشهادات والأرقام']],
  lead:'الخدمة المطابقة',summary:'ملخّص مبسّط',record:'السجل الرسمي',
@@ -948,6 +975,20 @@ function render(j){
   L+=`<div class="card pad sect rise" style="animation-delay:.16s"><div class="railttl">${esc(d.fups)}</div>
     <div class="fups">${j.follow_up_suggestions.map(f=>`<button class="fup"><span dir="auto">${esc(f)}</span><span class="ch">›</span></button>`).join('')}</div></div>`;
 
+ L+=`<div class="fb sect rise" id="fbbox" style="animation-delay:.2s">
+   <h3>${esc(d.fbH)}</h3><p class="sb">${esc(d.fbS)}</p>
+   <div class="fbrow">
+     <button class="fbb" data-v="yes">${esc(d.fbYes)}</button>
+     <button class="fbb" data-v="partly">${esc(d.fbPart)}</button>
+     <button class="fbb" data-v="no">${esc(d.fbNo)}</button>
+   </div>
+   <div id="fbmore" class="hide">
+     <textarea class="fbnote" id="fbnote" placeholder="${esc(d.fbNotePh)}"></textarea>
+     <button class="gobtn" id="fbsend" style="margin-top:10px;padding:9px 20px;font-size:14px">${esc(d.fbSend)}</button>
+   </div>
+   <div class="fbpriv">${esc(d.fbPriv)}</div>
+ </div>`;
+
  R=`<div class="rail">
    <div class="card pad rise" style="animation-delay:.05s">
     <div class="railttl">${esc(d.verif)}</div>
@@ -972,12 +1013,68 @@ function render(j){
    parts.push((j.sources||[]).map(s=>`[${s.citation}] ${s.title} — ${s.official_url||''}`).join('\n'));
    navigator.clipboard&&navigator.clipboard.writeText(parts.join('\n\n'));
    cp.textContent=t().copied; setTimeout(()=>cp.textContent=t().copy,1600)};
+ let FBV=null;
+ document.querySelectorAll('#fbbox .fbb').forEach(b=>b.onclick=()=>{
+   FBV=b.dataset.v;
+   document.querySelectorAll('#fbbox .fbb').forEach(x=>x.classList.toggle('on',x===b));
+   $('fbmore').classList.remove('hide');
+ });
+ const fs=$('fbsend'); if(fs) fs.onclick=()=>{
+   sendFeedback(j, FBV, ($('fbnote')&&$('fbnote').value||'').slice(0,500));
+   $('fbbox').innerHTML=`<div class="fbdone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>${esc(t().fbDone)}</div>`;
+ };
  const nq=$('nq'); if(nq) nq.onclick=()=>{LAST=null;LASTQ='';$('out').innerHTML='';$('pitch')&&$('pitch').classList.remove('hide');$('q').value='';$('cc').textContent='0/400';window.scrollTo({top:0,behavior:'smooth'})};
 }
 function srcMini(s){
  return `<div class="srcmini"><div class="n">[${esc(s.citation||'·')}]</div>
   <div class="t" dir="auto">${esc(s.title||'')}</div><div class="a" dir="auto">${esc(s.agency||'')}</div>
   ${s.official_url?`<a href="${esc(s.official_url)}" target="_blank" rel="noopener">${esc(t().open)} ↗</a>`:''}</div>`;
+}
+
+/* ---------- feedback capture ----------
+   Privacy: the user's question text is NEVER sent. Only the matched service id,
+   the engine's own response metadata, and any note the user chose to type. */
+const FEEDBACK_URL='';   // <- paste the collection endpoint here
+function sendFeedback(j, verdict, note){
+  const s=(j.sources&&j.sources[0])||{};
+  const payload={
+    ts:new Date().toISOString(),
+    verdict:verdict||'',
+    note:note||'',
+    service_id:s.service_id||'',
+    service_title:s.title||'',
+    agency:s.agency||'',
+    response_type:j.response_type||'',
+    response_mode:j.response_mode||'',
+    ai_used:!!j.ai_used,
+    fallback:j.ai_fallback_reason||'',
+    top_score:j.top_score==null?'':Number(j.top_score).toFixed(4),
+    latency_ms:Math.round(j.latency_ms||0),
+    answer_language:j.answer_language||'',
+    detected_language:j.detected_language||'',
+    n_sections:(j.sections||[]).length,
+    n_sources:(j.sources||[]).length,
+    n_unverified:(j.unverified_information||[]).length,
+    ui_lang:LANG
+  };
+  try{
+    const prev=JSON.parse(localStorage.getItem('dalil_fb')||'[]');
+    prev.push(payload); localStorage.setItem('dalil_fb',JSON.stringify(prev.slice(-500)));
+  }catch(e){}
+  if(!FEEDBACK_URL) return;
+  try{
+    const fd=new FormData();
+    Object.entries(payload).forEach(([k,v])=>fd.append(k,String(v)));
+    fetch(FEEDBACK_URL,{method:'POST',body:fd,mode:'no-cors'}).catch(()=>{});
+  }catch(e){}
+}
+// console helper: copy('') then dalilExport() to pull local responses as CSV
+function dalilExport(){
+  const rows=JSON.parse(localStorage.getItem('dalil_fb')||'[]');
+  if(!rows.length) return '';
+  const cols=Object.keys(rows[0]);
+  const esc2=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  return [cols.join(',')].concat(rows.map(r=>cols.map(c=>esc2(r[c])).join(','))).join('\n');
 }
 
 /* ---------- services ---------- */
