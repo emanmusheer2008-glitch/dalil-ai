@@ -12,7 +12,7 @@
 
 | | |
 |---|---|
-| **Live web app** | **[dalil-ai-production-tqj1.bolt.host](https://dalil-ai-production-tqj1.bolt.host/#/)** |
+| **Live web app** | **[emanmusheer2008-glitch.github.io/dalil-ai](https://emanmusheer2008-glitch.github.io/dalil-ai/)** |
 | **Live API** | [emanmusheer2008.pythonanywhere.com](https://emanmusheer2008.pythonanywhere.com) |
 | **Interactive API docs** | [emanmusheer2008.pythonanywhere.com/docs](https://emanmusheer2008.pythonanywhere.com/docs) |
 | **Source code** | [github.com/emanmusheer2008-glitch/dalil-ai](https://github.com/emanmusheer2008-glitch/dalil-ai) |
@@ -36,7 +36,7 @@ Dalil (Arabic for *guide*) answers questions about Saudi public services, such a
 The project was built end to end: data collection with provenance, a bilingual knowledge base, multilingual retrieval, a held-out evaluation benchmark, a calibrated answer policy, grounded generation with Google Gemini, automatic evidence validation, a FastAPI backend, a lightweight production runtime, a public deployment and a web interface.
 
 ## Live demo
-- **Web app:** <https://dalil-ai-production-tqj1.bolt.host/#/>. Try the common questions, switch to العربية, or browse the 910 indexed services.
+- **Web app:** <https://emanmusheer2008-glitch.github.io/dalil-ai/>. Try the common questions, switch to العربية, or browse the 910 indexed services.
 - **API:** `POST https://emanmusheer2008.pythonanywhere.com/ask`
 
 ```bash
@@ -185,7 +185,7 @@ FastAPI, OpenAPI docs at [`/docs`](https://emanmusheer2008.pythonanywhere.com/do
 
 ## Deployment
 - **Backend:** PythonAnywhere (free tier), FastAPI served by Uvicorn (ASGI), V4 runtime with about 0.3 GB of RAM, no PyTorch. `GEMINI_API_KEY` is loaded from a private server-side file. `DALIL_AI=off` switches to the deterministic answer without a code change.
-- **Frontend:** React web interface built and hosted with Bolt. It calls the public API; its source is hosted on Bolt, separate from this repository.
+- **Frontend:** web interface served from this repository on GitHub Pages. It calls the public API.
 - Dependencies for production: [`requirements-prod.txt`](requirements-prod.txt) (FastAPI, Uvicorn, NumPy, pandas, scikit-learn, BeautifulSoup). See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ## Screenshots
@@ -263,7 +263,7 @@ Optional AI layer: set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`) in the s
 | Retrieval | scikit-learn (TF-IDF), BM25, multilingual MiniLM embeddings (offline) → static vectors (runtime) |
 | Generative AI | Google Gemini API (`gemini-3.5-flash-lite`), structured JSON output, evidence validation |
 | Backend | FastAPI, Uvicorn, Pydantic |
-| Deployment | PythonAnywhere (API), Bolt (web interface) |
+| Deployment | PythonAnywhere (API), GitHub Pages (web interface) |
 | Research interface | Streamlit |
 | Quality | pytest (174 tests), reproducible evaluation scripts |
 
