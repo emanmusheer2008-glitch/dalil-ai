@@ -20,6 +20,18 @@ Saudi public services are spread across many agency websites, and a general chat
 - **It says when it doesn't know.** If the evidence is missing, Dalil says so or shows related official links.
 - **Private by design.** ID, card, IBAN, OTP and passport numbers are removed before anything reaches the AI.
 
+## What happens to an AI answer
+
+Every answer from Gemini goes through these checks before anyone sees it:
+
+| Check | Rule |
+|---|---|
+| Source | every point must point to a real passage in the records |
+| Numbers | every number must appear in the official text |
+| Links | links written by the AI are rejected; they come only from the records |
+| Language | the answer must be in the language requested |
+| Backup | if nothing passes, or Gemini is down, Dalil shows the official text word for word |
+
 ## Results
 
 Tested on 141 questions kept aside from tuning: 120 with an answer in the records and 21 without.
@@ -33,12 +45,34 @@ Tested on 141 questions kept aside from tuning: 120 with an answer in the record
 
 A second check used 13 high-demand questions on iqama, traffic, licences and passports. Before the Absher records were added, Dalil found none of them. After adding 111 Absher services it found 11 of 13 first, and all 13 in the top 3. The cost was a small drop on the main test, from 89.2% to 86.7% in the top 3, and two answers in the second check were still confidently wrong.
 
+How it got here:
+
+| Version | What changed | Top 3 |
+|---|---|---:|
+| V1 | 73 Ministry of Commerce services | 82.6% |
+| V2 | 799 records from 10 agencies and a new 250-question test | 93.3% |
+| V3 | rebuilt without PyTorch so it runs on free hosting in about 0.3 GB of memory | 89.2% |
+| V4 | AI explanations with the checks above | 89.2% |
+| V4.1 | 111 Absher services added | 86.7% |
+
+V1 used its own smaller test, so its number is not directly comparable. The later drops are the price of a lighter system and wider coverage.
+
 ## Limits
 
 - 910 services is not every Saudi service. Replacing a lost iqama, for example, had no official page that could be collected.
 - Some questions fit two services. "Renew my iqama" matches both the employer and the individual version.
 - The records were captured in September and October 2026, so always confirm on the official page.
 - An AI-written answer takes a few seconds, sometimes up to about 12.
+
+## Try the API
+
+```bash
+curl -X POST https://emanmusheer2008.pythonanywhere.com/ask \
+     -H "Content-Type: application/json" \
+     -d '{"question": "How can I check my traffic violations?"}'
+```
+
+It returns the answer, the official sources and a list of anything that could not be verified. The first request after a restart can take a few seconds.
 
 ## Run it
 
@@ -62,6 +96,8 @@ Set `GEMINI_API_KEY` to turn on the AI explanations. Without it, Dalil returns t
 | [`data/evaluation/`](data/evaluation/) | test questions and results for every version |
 | [`docs/data_provenance.md`](docs/data_provenance.md) | where the records came from |
 | [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md) | problems found along the way and how they were fixed |
+
+**Built with:** Python, FastAPI, scikit-learn, BM25, multilingual MiniLM embeddings, Google Gemini and pytest. The API runs on PythonAnywhere and the website on GitHub Pages.
 
 ---
 
