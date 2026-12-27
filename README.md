@@ -8,7 +8,7 @@ Saudi public services are spread across many agency websites, and a general chat
 
 | English | العربية |
 |---|---|
-| ![English answer with numbered official sources](docs/screenshots/answer-english.png) | ![Arabic answer with its official source](docs/screenshots/answer-arabic.png) |
+| ![Dalil home page in English](docs/screenshots/home-english.jpg) | ![Dalil home page in Arabic](docs/screenshots/home-arabic.jpg) |
 
 ## How it works
 
@@ -26,11 +26,17 @@ Every answer from Gemini goes through these checks before anyone sees it:
 
 | Check | Rule |
 |---|---|
-| Source | every point must point to a real passage in the records |
+| Source | every claim must cite a real passage in the records |
 | Numbers | every number must appear in the official text |
 | Links | links written by the AI are rejected; they come only from the records |
 | Language | the answer must be in the language requested |
 | Backup | if nothing passes, or Gemini is down, Dalil shows the official text word for word |
+
+This is what a real answer looks like, with its official sources beside it:
+
+| English | العربية |
+|---|---|
+| ![English answer with numbered official sources](docs/screenshots/answer-english.png) | ![Arabic answer with its official source](docs/screenshots/answer-arabic.png) |
 
 ## Results
 
